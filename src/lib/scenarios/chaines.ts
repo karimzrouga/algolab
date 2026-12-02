@@ -1,0 +1,378 @@
+import { parseText } from "@/lib/simulation/inputs";
+import { recorder, type FrameContent } from "@/lib/simulation/record";
+import type { StringFrame } from "@/lib/simulation/types";
+import { javaMain } from "./codegen";
+import { L, type Scenario } from "./types";
+
+interface ChaineInput {
+  chaine: string;
+  cible: string;
+}
+
+export const manipulerUneChaine: Scenario<ChaineInput> = {
+  id: "manipuler-une-chaine",
+  lesson: 36,
+  title: "Manipuler une chaîne",
+  category: "chaines",
+  objective:
+    "Une chaîne est une suite de caractères indexés à partir de 0. On peut en mesurer la longueur, la parcourir, comparer chaque caractère à une cible, concaténer du texte et inverser l'ordre des caractères.",
+  fields: [
+    {
+      key: "chaine",
+      label: "Chaîne de caractères",
+      kind: "text",
+      placeholder: "bonjour",
+      help: "1 à 24 caractères.",
+    },
+    {
+      key: "caractere",
+      label: "Caractère recherché",
+      kind: "text",
+      placeholder: "o",
+      help: "Un seul caractère (ex. : o, a, 7).",
+    },
+  ],
+  defaults: { chaine: "bonjour", caractere: "o" },
+  validate(raw) {
+    const chaine = parseText(raw.chaine ?? "", {
+      label: "la chaîne de caractères",
+      min: 1,
+      max: 24,
+    });
+    if (!chaine.ok) return chaine;
+    const brut = (raw.caractere ?? "").trim();
+    if (!brut) {
+      return { ok: false, errors: ["Saisissez le caractère recherché (un seul caractère)."] };
+    }
+    if (brut.length > 1) {
+      return {
+        ok: false,
+        errors: [
+          `Le champ caractère doit contenir un seul caractère (vous avez saisi « ${brut} »).`,
+        ],
+      };
+    }
+    return { ok: true, value: { chaine: chaine.value, cible: brut } };
+  },
+  generate(input) {
+    const r = recorder<StringFrame>("string");
+    const { chaine, cible } = input;
+    const chars = Array.from(chaine);
+    const n = chars.length;
+
+    const base = (
+      index: number | null,
+      visited: number[],
+      aux: { name: string; value: string | null }[],
+      results: { label: string; value: string }[] = [],
+    ): FrameContent<StringFrame> => ({
+      chars,
+      index,
+      visited,
+      aux,
+      results,
+      status: "run",
+    });
+
+    r.push(
+      "assign",
+      `La chaîne « ${chaine} » est une suite de ${n} caractères indexés de 0 à ${n - 1}.`,
+      base(null, [], [{ name: "chaine", value: `« ${chaine} »` }]),
+    );
+
+    r.push(
+      "length",
+      `longueur ← longueurDe(chaine) : il y a ${n} caractères.`,
+      base(
+        null,
+        [],
+        [
+          { name: "chaine", value: `« ${chaine} »` },
+          { name: "longueur", value: String(n) },
+        ],
+      ),
+    );
+    r.bump("assignments");
+
+    r.push(
+      "print-length",
+      `On affiche la longueur : ${n}.`,
+      base(
+        null,
+        [],
+        [
+          { name: "chaine", value: `« ${chaine} »` },
+          { name: "longueur", value: String(n) },
+        ],
+      ),
+    );
+    r.bump("reads");
+    r.print(`longueur = ${n}`);
+
+    r.push(
+      "loop",
+      `Début de la boucle : on va examiner chaque caractère de gauche à droite (i ← 0).`,
+      base(
+        null,
+        [],
+        [
+          { name: "longueur", value: String(n) },
+          { name: "i", value: "0" },
+        ],
+      ),
+    );
+
+    const visited: number[] = [];
+    for (let i = 0; i < n; i++) {
+      const auxBase = [
+        { name: "longueur", value: String(n) },
+        { name: "i", value: String(i) },
+        { name: "caractere", value: chars[i] },
+      ];
+
+      r.push(
+        "index",
+        `caractere ← chaine[${i}] : le caractère d'indice ${i} est « ${chars[i]} ».`,
+        base(i, [...visited], auxBase),
+      );
+      r.bump("iterations");
+      r.bump("reads");
+
+      const match = chars[i] === cible;
+      r.push(
+        "compare",
+        match
+          ? `Comparaison : caractere (« ${chars[i]} ») = cible (« ${cible} ») ? Oui !`
+          : `Comparaison : caractere (« ${chars[i]} ») = cible (« ${cible} ») ? Non, on continue.`,
+        base(i, [...visited], auxBase),
+      );
+      r.bump("comparisons");
+
+      if (match) {
+        visited.push(i);
+        r.push(
+          "found",
+          `Correspondance trouvée à l'indice ${i} : on affiche ${i}.`,
+          base(i, [...visited], auxBase),
+        );
+        r.bump("reads");
+        r.print(`i = ${i}`);
+      }
+    }
+
+    r.push(
+      "loop-end",
+      `i (${n}) atteint la longueur : le parcours des caractères est terminé.`,
+      base(
+        null,
+        [...visited],
+        [
+          { name: "longueur", value: String(n) },
+          { name: "i", value: String(n) },
+        ],
+      ),
+    );
+
+    const phrase = `${chaine}!`;
+    r.push(
+      "concat",
+      `Concaténation : phrase ← chaine + "!" donne « ${phrase} » (${n} + 1 caractères).`,
+      base(
+        null,
+        [...visited],
+        [
+          { name: "longueur", value: String(n) },
+          { name: "phrase", value: `« ${phrase} »` },
+        ],
+        [{ label: "phrase", value: phrase }],
+      ),
+    );
+    r.bump("assignments");
+
+    r.push(
+      "print-concat",
+      `On affiche la phrase concaténée : « ${phrase} ».`,
+      base(
+        null,
+        [...visited],
+        [
+          { name: "longueur", value: String(n) },
+          { name: "phrase", value: `« ${phrase} »` },
+        ],
+        [{ label: "phrase", value: phrase }],
+      ),
+    );
+    r.bump("reads");
+    r.print(`phrase = ${phrase}`);
+
+    const inverse = [...chars].reverse().join("");
+    r.push(
+      "reverse",
+      `Inversion : on lit la chaîne de la fin vers le début → « ${inverse} ».`,
+      base(
+        null,
+        [...visited],
+        [
+          { name: "longueur", value: String(n) },
+          { name: "inverse", value: `« ${inverse} »` },
+        ],
+        [
+          { label: "phrase", value: phrase },
+          { label: "inverse", value: inverse },
+        ],
+      ),
+    );
+    r.bump("assignments");
+
+    r.push(
+      "print-reverse",
+      `On affiche la chaîne inversée : « ${inverse} ».`,
+      base(
+        null,
+        [...visited],
+        [
+          { name: "longueur", value: String(n) },
+          { name: "inverse", value: `« ${inverse} »` },
+        ],
+        [
+          { label: "phrase", value: phrase },
+          { label: "inverse", value: inverse },
+        ],
+      ),
+      );
+    r.bump("reads");
+    r.print(`inverse = ${inverse}`);
+
+    r.push(
+      "end",
+      `Fin : parcours (${n} caractères), ${visited.filter((v) => chars[v] === cible).length} occurrence(s) de « ${cible} », concaténation et inversion effectuées.`,
+      base(
+        null,
+        [...visited],
+        [
+          { name: "longueur", value: String(n) },
+          { name: "inverse", value: `« ${inverse} »` },
+        ],
+        [
+          { label: "phrase", value: phrase },
+          { label: "inverse", value: inverse },
+        ],
+      ),
+      );
+    const last = r.frames[r.frames.length - 1];
+    // l'ancre de fin reprend la dernière ligne exécutée
+    last.anchor = "print-reverse";
+
+    return r.frames;
+  },
+  code(input) {
+    const { chaine, cible } = input;
+    const inverse = Array.from(chaine).reverse().join("");
+    const pyQuote = chaine.includes('"') ? "'" : '"';
+    const cQuote = cible === "'" ? "\\'" : cible;
+
+    return {
+      Pseudocode: [
+        L("Début", "start"),
+        L(`chaine ← "${chaine}"`, "assign"),
+        L("longueur ← longueurDe(chaine)", "length"),
+        L("ecrire(longueur)", "print-length"),
+        L("pour i de 0 à longueur-1 faire", "loop", "loop-end"),
+        L("  caractere ← chaine[i]", "index"),
+        L(`  si caractere = "${cible}" alors`, "compare"),
+        L("    ecrire(i)        # occurrence trouvée", "found"),
+        L("  fin si", "compare"),
+        L("fin pour", "loop-end"),
+        L(`phrase ← chaine + "!"   # ${chaine}!`, "concat"),
+        L("ecrire(phrase)", "print-concat"),
+        L(`inverse ← inverser(chaine)   # ${inverse}`, "reverse"),
+        L("ecrire(inverse)", "print-reverse", "end"),
+        L("Fin", "end"),
+      ],
+      C: [
+        L("#include <stdio.h>"),
+        L("#include <string.h>"),
+        L(""),
+        L("int main(void) {"),
+        L(`    char chaine[] = "${chaine}";`, "assign"),
+        L("    int longueur = strlen(chaine);   // longueur de la chaîne", "length"),
+        L('    printf("%d\\n", longueur);', "print-length"),
+        L("    for (int i = 0; i < longueur; i++) {  // parcours caractère par caractère", "loop", "loop-end"),
+        L("        char caractere = chaine[i];       // le caractère d'indice i", "index"),
+        L(`        if (caractere == '${cQuote}') {        // comparaison avec la cible`, "compare"),
+        L('            printf("%d\\n", i);           // occurrence trouvée', "found"),
+        L("        }", "compare"),
+        L("    }", "loop-end"),
+        L("    char phrase[32];"),
+        L("    strcpy(phrase, chaine);"),
+        L('    strcat(phrase, "!");          // concaténation', "concat"),
+        L('    printf("%s\\n", phrase);', "print-concat"),
+        L(`    // inversion : on lit de la fin vers le début → ${inverse}`, "reverse"),
+        L(`    printf("%s\\n", "${inverse}");`, "print-reverse"),
+        L("    return 0;", "end"),
+        L("}"),
+        L(""),
+      ],
+      Python: [
+        L(`chaine = ${pyQuote}${chaine}${pyQuote}`, "assign"),
+        L("longueur = len(chaine)          # longueur de la chaîne", "length"),
+        L("print(longueur)", "print-length"),
+        L("for i in range(longueur):       # parcours caractère par caractère", "loop", "loop-end"),
+        L("    caractere = chaine[i]       # le caractère d'indice i", "index"),
+        L(`    if caractere == ${pyQuote}${cible}${pyQuote}:      # comparaison`, "compare"),
+        L("        print(i)                # occurrence trouvée", "found"),
+        L(`phrase = chaine + "!"           # concaténation → ${chaine}!`, "concat"),
+        L("print(phrase)", "print-concat"),
+        L(`inverse = chaine[::-1]          # inversion → ${inverse}`, "reverse"),
+        L("print(inverse)", "print-reverse", "end"),
+      ],
+      Java: javaMain([
+        L(`String chaine = "${chaine}";`, "assign"),
+        L("int longueur = chaine.length();   // longueur de la chaîne", "length"),
+        L("System.out.println(longueur);", "print-length"),
+        L("for (int i = 0; i < longueur; i++) {  // parcours caractère par caractère", "loop", "loop-end"),
+        L("    char caractere = chaine.charAt(i);       // le caractère d'indice i", "index"),
+        L(`    if (caractere == '${cQuote}') {        // comparaison avec la cible`, "compare"),
+        L("        System.out.println(i);           // occurrence trouvée", "found"),
+        L("    }", "compare"),
+        L("}", "loop-end"),
+        L(`String phrase = chaine + "!";   // concaténation → ${chaine}!`, "concat"),
+        L("System.out.println(phrase);", "print-concat"),
+        L(`// inversion : on lit de la fin vers le début → ${inverse}`, "reverse"),
+        L("System.out.println(new StringBuilder(chaine).reverse().toString());", "print-reverse", "end"),
+      ]),
+      TypeScript: [
+        L(`const chaine: string = ${pyQuote}${chaine}${pyQuote};`, "assign"),
+        L("let longueur: number = chaine.length;   // longueur de la chaîne", "length"),
+        L("console.log(longueur);", "print-length"),
+        L("for (let i: number = 0; i < longueur; i++) {  // parcours caractère par caractère", "loop", "loop-end"),
+        L("  const caractere: string = chaine[i];       // le caractère d'indice i", "index"),
+        L(`  if (caractere === ${pyQuote}${cible}${pyQuote}) {      // comparaison`, "compare"),
+        L("    console.log(i);                // occurrence trouvée", "found"),
+        L("  }", "compare"),
+        L("}", "loop-end"),
+        L(`let phrase: string = chaine + "!";           // concaténation → ${chaine}!`, "concat"),
+        L("console.log(phrase);", "print-concat"),
+        L(`const inverse: string = [...chaine].reverse().join("");   // inversion → ${inverse}`, "reverse"),
+        L("console.log(inverse);", "print-reverse", "end"),
+      ],
+      JavaScript: [
+        L(`const chaine = ${pyQuote}${chaine}${pyQuote};`, "assign"),
+        L("let longueur = chaine.length;   // longueur de la chaîne", "length"),
+        L("console.log(longueur);", "print-length"),
+        L("for (let i = 0; i < longueur; i++) {  // parcours caractère par caractère", "loop", "loop-end"),
+        L("  const caractere = chaine[i];       // le caractère d'indice i", "index"),
+        L(`  if (caractere === ${pyQuote}${cible}${pyQuote}) {      // comparaison`, "compare"),
+        L("    console.log(i);            // occurrence trouvée", "found"),
+        L("  }", "compare"),
+        L("}", "loop-end"),
+        L(`let phrase = chaine + "!";           // concaténation → ${chaine}!`, "concat"),
+        L("console.log(phrase);", "print-concat"),
+        L(`const inverse = [...chaine].reverse().join("");   // inversion → ${inverse}`, "reverse"),
+        L("console.log(inverse);", "print-reverse", "end"),
+      ],
+    };
+  },
+  counters: ["iterations", "comparisons", "reads", "assignments"],
+  inputHint: "chaîne et caractère",
+  };

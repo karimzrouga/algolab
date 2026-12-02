@@ -1,0 +1,134 @@
+export type Speed = "lente" | "normale" | "rapide";
+
+export const SPEED_DELAY: Record<Speed, number> = {
+  lente: 1500,
+  normale: 850,
+  rapide: 380,
+};
+
+export type CounterKey =
+  | "iterations"
+  | "comparisons"
+  | "swaps"
+  | "assignments"
+  | "reads";
+
+export interface Counters {
+  iterations: number;
+  comparisons: number;
+  swaps: number;
+  assignments: number;
+  reads: number;
+}
+
+export const COUNTER_LABELS: Record<CounterKey, string> = {
+  iterations: "Itérations",
+  comparisons: "Comparaisons",
+  swaps: "Échanges",
+  assignments: "Affectations",
+  reads: "Lectures",
+};
+
+export const emptyCounters = (): Counters => ({
+  iterations: 0,
+  comparisons: 0,
+  swaps: 0,
+  assignments: 0,
+  reads: 0,
+});
+
+/** Métadonnée commune à chaque image de la simulation. */
+export interface FrameBase {
+  /** ancre sémantique : donne la ligne active dans chaque langage de code */
+  anchor: string;
+  /** phrase courte expliquant l'étape en cours (onglet Explication) */
+  explain: string;
+  /** compteurs figés à cet instant */
+  counters: Counters;
+  /** sorties cumulées (ecrire(...)) */
+  output: string[];
+}
+
+export interface VarCard {
+  name: string;
+  type: string;
+  value: number | null;
+  initialized: boolean;
+}
+
+export interface ExprToken {
+  text: string;
+  role: "operand" | "operator";
+  value?: string;
+  state?: "idle" | "active" | "done";
+}
+
+export interface ExprState {
+  tokens: ExprToken[];
+  sub?: string | null;
+  note?: string | null;
+}
+
+export interface VariablesFrame extends FrameBase {
+  kind: "variables";
+  vars: VarCard[];
+  change?: { name: string; from: string; to: string } | null;
+  expr?: ExprState | null;
+}
+
+export interface AuxVar {
+  name: string;
+  value: string | null;
+}
+
+export interface CellsFrame extends FrameBase {
+  kind: "cells";
+  values: number[];
+  display: "cells" | "bars";
+  ascending?: boolean;
+  active: number | null;
+  compared: [number, number] | null;
+  swapped: [number, number] | null;
+  visited: number[];
+  sorted: number[];
+  discarded: number[];
+  target: number | null;
+  bounds: { left: number; mid: number | null; right: number } | null;
+  found: number | null;
+  status: "run" | "found" | "notfound" | "done";
+  aux: AuxVar[];
+}
+
+/** Deux cellules d'une matrice : [[ligne, colonne], [ligne, colonne]] */
+export type CellPair = [[number, number], [number, number]];
+
+export interface MatrixFrame extends FrameBase {
+  kind: "matrix";
+  rows: number;
+  cols: number;
+  values: number[][];
+  active: [number, number] | null;
+  /** deux cellules en cours de comparaison (tri) */
+  compared?: CellPair | null;
+  /** deux cellules en cours d'échange (tri) */
+  swapped?: CellPair | null;
+  /** cellules déjà en place ("i,j") */
+  sorted?: string[];
+  visited: string[];
+  aux: AuxVar[];
+  status: "run" | "done" | "found" | "notfound";
+}
+
+export interface StringFrame extends FrameBase {
+  kind: "string";
+  chars: string[];
+  index: number | null;
+  visited: number[];
+  aux: AuxVar[];
+  /** résultats calculés au fil de l'étape (concaténation, inversion, …) */
+  results: { label: string; value: string }[];
+  status: "run" | "done";
+}
+
+export type Frame = VariablesFrame | CellsFrame | MatrixFrame | StringFrame;
+export type FrameKind = Frame["kind"];

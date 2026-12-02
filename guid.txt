@@ -1,0 +1,237 @@
+Crée un site web pédagogique interactif en français nommé « AlgoLab », consacré à l’apprentissage et à la simulation des algorithmes en temps réel.
+
+OBJECTIF
+Le site doit permettre à un débutant de comprendre un algorithme en observant son exécution visuelle, étape par étape. L’utilisateur doit pouvoir modifier les valeurs, lancer la simulation, la mettre en pause, avancer ou reculer d’une étape et observer l’évolution des variables et des structures de données.
+
+Le site doit s’inspirer de l’organisation générale et de l’ambiance visuelle de https://learn-esp32.vercel.app/ : interface d’apprentissage immersive, navigation latérale, grande zone de travail centrale, panneaux d’explication et de code, sélection de leçons en bas. Crée une identité visuelle originale pour AlgoLab : ne copie pas les logos, textes, illustrations ou éléments de marque du site de référence.
+
+LANGUE ET PUBLIC
+- Interface entièrement en français.
+- Conçue pour les élèves débutants et les étudiants en algorithmique.
+- Utiliser des explications courtes, simples et progressives.
+- Employer des noms de variables et des exemples compréhensibles.
+- Prévoir une interface utilisable en classe et sur un écran de projection.
+
+DIRECTION ARTISTIQUE
+- Fond principal ivoire ou crème clair, par exemple #F8F4EA.
+- Bleu nuit ou bleu marine pour les titres et le texte principal.
+- Orange vif pour les boutons d’action, les étapes actives et les éléments sélectionnés.
+- Vert doux pour les valeurs correctes ou les cases validées.
+- Rouge doux pour les erreurs et les comparaisons négatives.
+- Cartes claires avec coins arrondis, bordures fines et ombres très légères.
+- Typographie moderne et lisible : titres condensés ou semi-condensés, texte courant sans-serif.
+- Icônes simples et cohérentes.
+- Ajouter quelques motifs discrets liés aux mathématiques ou à la programmation : points, lignes, petites grilles et formes géométriques.
+- Garder une interface aérée, pédagogique et professionnelle.
+- Éviter les dégradés agressifs, les couleurs trop saturées, les effets 3D inutiles et les animations décoratives excessives.
+
+STRUCTURE DE L’APPLICATION
+
+1. BARRE LATÉRALE GAUCHE
+Créer une navigation verticale persistante, avec icône et libellé :
+- Accueil
+- Leçons
+- Variables
+- Tableaux
+- Matrices
+- Chaînes
+- Tri
+- Recherche
+- Référence
+- Paramètres
+- Langue, si plusieurs langues sont réellement disponibles
+
+L’élément actif doit être mis en évidence avec un fond orange très clair ou un trait orange. Sur mobile, transformer cette barre en menu compact ou en barre de navigation adaptée.
+
+2. EN-TÊTE
+En haut de la page, afficher :
+- Le nom « AlgoLab » avec un symbole graphique simple évoquant un algorithme ou des nœuds reliés.
+- Le slogan : « Comprendre. Simuler. Programmer. »
+- La catégorie ou le chapitre actuel.
+- La progression de l’utilisateur dans le chapitre, par exemple « 3 / 12 leçons ».
+- Un bouton de paramètres ou d’aide.
+
+3. GRANDE ZONE DE SIMULATION
+La zone de travail centrale est l’élément visuel principal. Elle doit afficher une représentation animée du sujet étudié.
+
+Adapter son contenu selon l’algorithme sélectionné :
+
+A. Affectation et initialisation
+- Montrer les variables sous forme de petites cartes.
+- Afficher leur nom, leur type et leur valeur actuelle.
+- Animer l’affectation d’une valeur à une variable.
+- Montrer clairement le changement, par exemple x : 0 → 5.
+- Distinguer une variable non initialisée d’une variable initialisée.
+- Afficher les instructions dans leur ordre d’exécution.
+
+B. Variables et expressions
+- Afficher les variables dans un tableau de mémoire.
+- Mettre en évidence les opérandes utilisés.
+- Montrer les étapes intermédiaires d’une expression.
+- Indiquer le résultat après chaque opération.
+
+C. Tableaux
+- Représenter le tableau sous forme de cases numérotées.
+- Afficher les indices sous les cases.
+- Mettre en évidence la case lue, modifiée ou comparée.
+- Montrer les changements de valeurs après affectation.
+- Permettre d’ajouter, supprimer ou modifier des éléments.
+- Permettre de définir la taille et le contenu initial du tableau.
+
+D. Matrices
+- Représenter la matrice sous forme d’une grille.
+- Afficher les indices de lignes et de colonnes.
+- Mettre en évidence la cellule active.
+- Visualiser le parcours ligne par ligne ou colonne par colonne.
+- Permettre de modifier les dimensions et les valeurs.
+
+E. Chaînes de caractères
+- Afficher la chaîne comme une suite de caractères indexés.
+- Mettre en évidence le caractère actuellement traité.
+- Illustrer les opérations de parcours, comparaison, concaténation, recherche et inversion.
+- Afficher la longueur de la chaîne et ses indices.
+
+F. Tri
+- Représenter les valeurs sous forme de barres verticales ou de cases.
+- Animer chaque comparaison et chaque échange.
+- Utiliser des couleurs distinctes pour les éléments comparés, triés et non traités.
+- Proposer au minimum : tri à bulles, tri par sélection et tri par insertion.
+- Montrer le nombre de comparaisons et d’échanges.
+- Permettre de choisir l’ordre croissant ou décroissant.
+
+G. Recherche
+- Permettre de rechercher une valeur dans un tableau.
+- Proposer la recherche séquentielle et la recherche dichotomique.
+- Mettre en évidence les cases visitées et la valeur recherchée.
+- Pour la recherche dichotomique, afficher les limites gauche, milieu et droite à chaque étape.
+- Indiquer si la valeur a été trouvée et à quel indice.
+
+4. COMMANDES DE SIMULATION
+Présenter des commandes facilement accessibles sous la zone de visualisation :
+- Réinitialiser
+- Étape précédente
+- Démarrer / reprendre
+- Mettre en pause
+- Étape suivante
+- Vitesse de simulation : lente, normale, rapide
+- Barre de progression ou curseur temporel pour naviguer entre les étapes
+
+La simulation doit réellement évoluer selon les actions de l’utilisateur. Ne pas utiliser une animation préenregistrée qui ne correspond pas aux données saisies.
+
+5. PANNEAU D’EXPLICATION À DROITE
+Créer un panneau avec des onglets :
+- Explication
+- Pseudocode
+- Code
+- Résultat
+
+Dans l’onglet « Explication » :
+- Décrire l’objectif de l’algorithme.
+- Expliquer l’étape actuellement exécutée.
+- Donner une explication courte liée à la ligne active.
+
+Dans « Pseudocode » :
+- Afficher un pseudocode clair et numéroté.
+- Mettre en évidence la ligne correspondant à l’étape actuelle.
+
+Dans « Code » :
+- Ajouter un sélecteur de langage avec au minimum « Pseudocode », « C » et « Python ».
+- Afficher une version lisible et colorée du code.
+- Mettre en évidence la ligne exécutée.
+- Garder les exemples corrects et cohérents avec la simulation.
+
+Dans « Résultat » :
+- Afficher les valeurs finales.
+- Présenter un résumé des étapes effectuées.
+- Afficher le nombre d’opérations pertinentes : comparaisons, affectations, échanges ou itérations, selon l’algorithme.
+
+6. ÉDITEUR ET DONNÉES D’ENTRÉE
+Permettre à l’utilisateur de modifier les données du scénario :
+- Champ pour saisir les valeurs d’un tableau, par exemple : 8, 3, 6, 1, 5.
+- Champs pour définir les dimensions et les valeurs d’une matrice.
+- Champ pour saisir une chaîne de caractères.
+- Champs pour définir les valeurs initiales des variables.
+- Bouton « Appliquer les valeurs ».
+- Bouton « Exemple » pour restaurer un jeu de données prêt à l’emploi.
+- Validation des données avec messages d’erreur compréhensibles.
+
+Les modifications saisies doivent immédiatement mettre à jour la visualisation lorsque l’utilisateur démarre ou réinitialise la simulation.
+
+7. LEÇONS EN BAS DE PAGE
+Ajouter une rangée horizontale de cartes de leçons, inspirée du carrousel de référence :
+- Chaque carte affiche le numéro, le titre et un indicateur de progression.
+- La leçon active est entourée d’un accent orange.
+- Navigation au clavier et boutons précédent/suivant.
+- Sur petit écran, les cartes peuvent défiler horizontalement.
+
+Exemples de leçons :
+1. Comprendre une variable
+2. Initialiser une variable
+3. Affecter une valeur
+4. Évaluer une expression
+5. Parcourir un tableau
+6. Calculer une somme
+7. Parcourir une matrice
+8. Manipuler une chaîne
+9. Trier avec le tri à bulles
+10. Trier par sélection
+11. Rechercher une valeur
+12. Utiliser la recherche dichotomique
+
+PAGE D’ACCUEIL
+Créer une page d’accueil qui comprend :
+- Un titre principal : « Visualisez les algorithmes, étape par étape »
+- Un court texte expliquant que les utilisateurs peuvent manipuler les données et observer le fonctionnement des algorithmes.
+- Un bouton principal « Commencer à apprendre ».
+- Un bouton secondaire « Explorer les simulations ».
+- Des cartes de catégories : Variables, Tableaux, Matrices, Chaînes, Tri et Recherche.
+- Une section « Reprendre mon apprentissage » avec la dernière leçon consultée.
+- Une petite démonstration visuelle d’un tableau qui se trie, animée de manière discrète.
+
+FONCTIONNEMENT ET ARCHITECTURE
+- Construire une véritable application interactive, et pas seulement une maquette statique.
+- Utiliser React avec TypeScript et Vite.
+- Utiliser Tailwind CSS ou un système de styles cohérent basé sur des composants réutilisables.
+- Organiser les composants : navigation, en-tête, panneau de simulation, commandes, panneau de cours, éditeur de données et cartes de leçons.
+- Séparer la logique de simulation des composants visuels.
+- Définir chaque simulation comme une suite d’états ou d’événements compréhensibles : variable modifiée, comparaison effectuée, case visitée, permutation réalisée, résultat trouvé.
+- Les boutons démarrer, pause, réinitialiser, précédent et suivant doivent être fonctionnels.
+- La vitesse doit modifier la cadence réelle des étapes.
+- Préserver la progression localement dans le navigateur si cela reste simple, sans exiger de compte utilisateur.
+- Prévoir des données de démonstration par défaut.
+
+RESPONSIVE ET ACCESSIBILITÉ
+- Sur ordinateur : navigation à gauche, simulation au centre, explication et code à droite, leçons en bas.
+- Sur tablette : réduire les panneaux et permettre leur ouverture par onglets.
+- Sur téléphone : empiler les sections, garder les commandes de simulation faciles à atteindre et faire défiler les leçons horizontalement.
+- Assurer un bon contraste, une taille de texte lisible et des états de focus visibles.
+- Utiliser des boutons nommés clairement.
+- Ne pas transmettre une information uniquement par la couleur : ajouter des libellés ou des icônes.
+- Permettre la navigation au clavier et respecter les préférences de réduction des animations.
+
+EXIGENCES DE QUALITÉ
+- Fournir une interface soignée et cohérente sur toutes les pages.
+- Afficher des états vides, des erreurs de saisie et des résultats correctement.
+- Éviter les boutons purement décoratifs : chaque bouton visible doit fonctionner ou être clairement désactivé.
+- Utiliser des exemples algorithmiques exacts et vérifier que les étapes affichées correspondent aux valeurs.
+- Ajouter des commentaires pédagogiques dans les exemples de code.
+- Garder les animations rapides, fluides et faciles à suivre.
+- Commencer par une première simulation entièrement fonctionnelle : affectation de variables, puis tri à bulles.
+- Préparer une architecture permettant d’ajouter ensuite les autres leçons sans réécrire l’application.
+
+LIVRABLE ATTENDU
+Construis le site avec toutes ses pages principales, ses composants visuels et au moins deux simulations réellement fonctionnelles : affectation de variables et tri à bulles. Les autres catégories doivent avoir une structure prête à être complétée, avec une interface cohérente et des exemples clairement identifiés.        
+
+
+TECHNOLOGIES
+- Utiliser Next.js avec l’App Router et TypeScript.
+- Déployer l’application sur Vercel.
+- Utiliser Tailwind CSS pour le design responsive.
+- Garder les pages de cours et la structure générale en composants serveur lorsque c’est adapté.
+- Réserver les composants client aux simulations interactives, aux animations et aux commandes utilisateur.
+- Gérer l’exécution étape par étape des algorithmes avec React useReducer.
+- Utiliser SVG et CSS pour les visualisations des tableaux, matrices, tris et recherches.
+- Utiliser Motion uniquement pour les animations pédagogiques utiles.
+- Ne pas ajouter de backend ni de base de données pour la première version.
+- Sauvegarder localement la progression si nécessaire.
+- Organiser les algorithmes séparément des composants visuels afin de faciliter l’ajout de nouvelles simulations.           

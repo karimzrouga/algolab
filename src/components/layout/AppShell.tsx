@@ -1,13 +1,67 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { Header } from "./Header";
 import { SidebarNav } from "./Sidebar";
 import { IconClose } from "./icons";
 
+const SIDEBAR_KEY = "algolab.sidebar.collapsed.v1";
+
+/** Store externe : la sidebar est réduite par défaut, choix mémorisé. */
+let sidebarCollapsed = true;
+let sidebarHydrated = false;
+const sidebarListeners = new Set<() => void>();
+
+function readSidebarCollapsed(): boolean {
+  if (typeof window === "undefined") return true;
+  try {
+    const raw = window.localStorage.getItem(SIDEBAR_KEY);
+    return raw === null ? true : raw !== "0";
+  } catch {
+    return true;
+  }
+}
+
+function hydrateSidebar() {
+  if (sidebarHydrated || typeof window === "undefined") return;
+  sidebarHydrated = true;
+  sidebarCollapsed = readSidebarCollapsed();
+}
+
+function subscribeSidebar(cb: () => void): () => void {
+  hydrateSidebar();
+  sidebarListeners.add(cb);
+  return () => sidebarListeners.delete(cb);
+}
+
+function getSidebarCollapsed(): boolean {
+  hydrateSidebar();
+  return sidebarCollapsed;
+}
+
+function toggleSidebarCollapsed() {
+  hydrateSidebar();
+  sidebarCollapsed = !sidebarCollapsed;
+  try {
+    window.localStorage.setItem(SIDEBAR_KEY, sidebarCollapsed ? "1" : "0");
+  } catch {
+    // stockage indisponible (mode privé) : on ignore
+  }
+  sidebarListeners.forEach((l) => l());
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
+  const collapsed = useSyncExternalStore(
+    subscribeSidebar,
+    getSidebarCollapsed,
+    () => true,
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -28,7 +82,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         <SidebarNav
           collapsed={collapsed}
-          onToggleCollapse={() => setCollapsed((c) => !c)}
+          onToggleCollapse={toggleSidebarCollapsed}
         />
       </aside>
 

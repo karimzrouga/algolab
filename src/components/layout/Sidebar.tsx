@@ -21,6 +21,7 @@ import {
   IconMatrix,
   IconProcedure,
   IconRecursion,
+  IconRecord,
   IconReference,
   IconSearch,
   IconSettings,
@@ -41,6 +42,7 @@ const CATEGORY_ICONS: Record<CategoryId, typeof IconHome> = {
   tableaux: IconArray,
   matrices: IconMatrix,
   chaines: IconText,
+  enregistrements: IconRecord,
   tri: IconSort,
   recherche: IconSearch,
 };

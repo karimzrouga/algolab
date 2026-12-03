@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s · AlgoLab",
   },
   description:
-    "AlgoLab : site pédagogique interactif pour visualiser l'exécution des algorithmes étape par étape — variables, conditions, boucles, procédures, fonctions, récursivité, pointeurs, tableaux, matrices, chaînes, tris et recherches.",
+    "AlgoLab : site pédagogique interactif pour visualiser l'exécution des algorithmes étape par étape — variables, conditions, boucles, procédures, fonctions, récursivité, pointeurs, tableaux, matrices, chaînes, enregistrements, tris et recherches.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

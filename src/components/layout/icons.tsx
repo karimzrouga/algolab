@@ -71,6 +71,17 @@ export function IconText(props: IconProps) {
   );
 }
 
+/** Enregistrement : une carte avec des paires champ → valeur. */
+export function IconRecord(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+      <path d="M6.5 9.25h4M6.5 12.5h4M6.5 15.75h4" />
+      <path d="M13.5 9.25h4M13.5 12.5h4M13.5 15.75h4" />
+    </svg>
+  );
+}
+
 export function IconSort(props: IconProps) {
   return (
     <svg {...base(props)}>

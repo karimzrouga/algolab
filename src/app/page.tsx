@@ -11,6 +11,7 @@ import {
   IconMatrix,
   IconPointer,
   IconProcedure,
+  IconRecord,
   IconRecursion,
   IconSearch,
   IconSort,
@@ -29,6 +30,7 @@ const CATEGORY_ICONS = {
   tableaux: IconArray,
   matrices: IconMatrix,
   chaines: IconText,
+  enregistrements: IconRecord,
   tri: IconSort,
   recherche: IconSearch,
 } as const;

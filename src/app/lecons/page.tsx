@@ -4,7 +4,7 @@ import { LessonsList } from "@/components/lessons/LessonsList";
 export const metadata: Metadata = {
   title: "Toutes les leçons",
   description:
-    "Parcourez toutes les leçons d'AlgoLab : variables, conditions, boucles, procédures, fonctions, récursivité, pointeurs, tableaux, matrices, chaînes, tris et recherches.",
+    "Parcourez toutes les leçons d'AlgoLab : variables, conditions, boucles, procédures, fonctions, récursivité, pointeurs, tableaux, matrices, chaînes, enregistrements, tris et recherches.",
 };
 
 export default function LessonsPage() {
@@ -16,7 +16,7 @@ export default function LessonsPage() {
           Toutes les leçons
         </h1>
         <p className="mt-2 max-w-2xl text-muted">
-          Quarante-quatre leçons guidées, chacune avec une simulation interactive,
+          Quarante-sept leçons guidées, chacune avec une simulation interactive,
           un pseudocode et des exemples en C, Python, Java, TypeScript et
           JavaScript. Votre progression est enregistrée automatiquement dans ce
           navigateur.

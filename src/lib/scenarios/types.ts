@@ -23,6 +23,7 @@ export type CategoryId =
   | "tableaux"
   | "matrices"
   | "chaines"
+  | "enregistrements"
   | "tri"
   | "recherche";
 
@@ -114,6 +115,14 @@ export const CATEGORIES: CategoryMeta[] = [
     tagline: "Traiter du texte",
     description:
       "Parcourir, comparer, concaténer, rechercher et inverser des caractères.",
+  },
+  {
+    id: "enregistrements",
+    label: "Enregistrements",
+    href: "/lecons/declarer-un-enregistrement",
+    tagline: "Regrouper des données hétérogènes",
+    description:
+      "Déclarer un type avec plusieurs champs, lire et modifier un champ, puis parcourir un tableau d'enregistrements.",
   },
   {
     id: "tri",

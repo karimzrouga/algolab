@@ -7,6 +7,7 @@ import { IconAlert } from "@/components/layout/icons";
 import { VariablesVisual } from "./visuals/VariablesVisual";
 import { CellsVisual } from "./visuals/CellsVisual";
 import { MatrixVisual } from "./visuals/MatrixVisual";
+import { RecordVisual } from "./visuals/RecordVisual";
 import { StringVisual } from "./visuals/StringVisual";
 
 export function Stage({
@@ -62,6 +63,8 @@ export function Stage({
           <CellsVisual frame={frame} />
         ) : frame.kind === "matrix" ? (
           <MatrixVisual frame={frame} />
+        ) : frame.kind === "record" ? (
+          <RecordVisual frame={frame} />
         ) : (
           <StringVisual frame={frame} />
         )}

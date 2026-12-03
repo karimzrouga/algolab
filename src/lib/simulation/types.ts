@@ -130,5 +130,34 @@ export interface StringFrame extends FrameBase {
   status: "run" | "done";
 }
 
-export type Frame = VariablesFrame | CellsFrame | MatrixFrame | StringFrame;
+/** Champ d'un enregistrement : nom, type déclaré et valeur courante. */
+export interface RecordField {
+  name: string;
+  type: string;
+  value: string | number | null;
+  initialized: boolean;
+}
+
+/** Une instance d'enregistrement (ex. « e » ou « T[0] »). */
+export interface RecordInstance {
+  name: string;
+  fields: RecordField[];
+}
+
+export interface RecordFrame extends FrameBase {
+  kind: "record";
+  /** type déclaré (ex. « Etudiant ») */
+  typeName: string;
+  /** au moins une instance ; plusieurs pour un tableau d'enregistrements */
+  instances: RecordInstance[];
+  /** instance en cours (lecture/écriture) */
+  activeInstance: number | null;
+  /** nom du champ en cours de lecture/écriture */
+  activeField: string | null;
+  /** dernier champ modifié (badge avant → après) */
+  change?: { instance: number; field: string; from: string; to: string } | null;
+  aux: AuxVar[];
+}
+
+export type Frame = VariablesFrame | CellsFrame | MatrixFrame | StringFrame | RecordFrame;
 export type FrameKind = Frame["kind"];

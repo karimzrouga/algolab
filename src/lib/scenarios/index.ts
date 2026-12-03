@@ -54,6 +54,11 @@ import {
   rechercheSequentielleMatrice,
 } from "./matrice-recherche";
 import { manipulerUneChaine } from "./chaines";
+import {
+  declarerUnEnregistrement,
+  lireModifierUnChamp,
+  tableauDenregistrements,
+} from "./enregistrements";
 import { triABulles, triParInsertion, triParSelection } from "./tri";
 import { rechercheDichotomique, rechercheSequentielle } from "./recherche";
 
@@ -102,6 +107,9 @@ export const SCENARIOS: AnyScenario[] = [
   rechercheSequentielleMatrice,
   rechercheDichotomiqueMatrice,
   manipulerUneChaine,
+  declarerUnEnregistrement,
+  lireModifierUnChamp,
+  tableauDenregistrements,
   triABulles,
   triParSelection,
   triParInsertion,

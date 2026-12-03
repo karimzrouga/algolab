@@ -383,6 +383,38 @@ function FinalValues({ frame }: { frame: Frame }) {
       </div>
     );
   }
+  if (frame.kind === "record") {
+    return (
+      <div className="space-y-1.5">
+        {frame.instances.map((inst) => (
+          <div key={inst.name}>
+            <p className="font-mono font-semibold">
+              {frame.typeName} {inst.name}
+            </p>
+            <ul className="ml-3 space-y-0.5">
+              {inst.fields.map((f) => (
+                <li key={f.name}>
+                  {f.name} ={" "}
+                  <strong>
+                    {f.initialized
+                      ? typeof f.value === "string"
+                        ? `« ${f.value} »`
+                        : f.value
+                      : "∅"}
+                  </strong>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        {frame.aux.map((a) => (
+          <p key={a.name}>
+            {a.name} = <strong>{a.value}</strong>
+          </p>
+        ))}
+      </div>
+    );
+  }
   return (
     <div className="space-y-1.5">
       <p>

@@ -82,6 +82,18 @@ export function IconRecord(props: IconProps) {
   );
 }
 
+/** Liste chaînée : deux nœuds reliés par un pointeur fléché. */
+export function IconList(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <rect x="2.5" y="8" width="7.5" height="8" rx="2.2" />
+      <rect x="14" y="8" width="7.5" height="8" rx="2.2" />
+      <path d="M10 12h4" />
+      <path d="m12.4 9.6 2.4 2.4-2.4 2.4" />
+    </svg>
+  );
+}
+
 export function IconSort(props: IconProps) {
   return (
     <svg {...base(props)}>

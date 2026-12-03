@@ -159,5 +159,46 @@ export interface RecordFrame extends FrameBase {
   aux: AuxVar[];
 }
 
-export type Frame = VariablesFrame | CellsFrame | MatrixFrame | StringFrame | RecordFrame;
+/** Nœud d'une liste chaînée : une valeur + ses pointeurs vers d'autres nœuds. */
+export interface LinkedNode {
+  /** valeur mémorisée dans le nœud */
+  value: number;
+  /** emplacement du nœud suivant (∅ = null) */
+  next: number | null;
+  /** emplacement du nœud précédent (∅ = null ; non utilisé si liste simple) */
+  prev: number | null;
+}
+
+export interface LinkedFrame extends FrameBase {
+  kind: "linked";
+  /** true = liste doublement chaînée (pointeur « préc. » en plus de « suiv. ») */
+  doubly: boolean;
+  /** emplacement de la tête de liste (∅ = liste vide) */
+  head: number | null;
+  /** tous les nœuds en mémoire, dans l'ordre de leurs emplacements */
+  nodes: LinkedNode[];
+  /** nœud courant pendant le parcours (∅ = hors liste) */
+  active: number | null;
+  /** emplacements déjà visités (petit ✓ sur le nœud) */
+  visited: number[];
+  /** dernier pointeur ou valeur modifié (badge avant → après) */
+  change?: {
+    node: number;
+    link: "valeur" | "préc." | "suiv.";
+    from: string;
+    to: string;
+  } | null;
+  /** nœuds détachés de la liste mais encore en mémoire (supprimés) */
+  detached: number[];
+  status: "run" | "found" | "notfound" | "done";
+  aux: AuxVar[];
+}
+
+export type Frame =
+  | VariablesFrame
+  | CellsFrame
+  | MatrixFrame
+  | StringFrame
+  | RecordFrame
+  | LinkedFrame;
 export type FrameKind = Frame["kind"];

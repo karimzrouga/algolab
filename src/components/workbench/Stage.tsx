@@ -9,6 +9,7 @@ import { CellsVisual } from "./visuals/CellsVisual";
 import { MatrixVisual } from "./visuals/MatrixVisual";
 import { RecordVisual } from "./visuals/RecordVisual";
 import { StringVisual } from "./visuals/StringVisual";
+import { ListVisual } from "./visuals/ListVisual";
 
 export function Stage({
   scenario,
@@ -67,6 +68,8 @@ export function Stage({
           <MatrixVisual frame={frame} />
         ) : frame.kind === "record" ? (
           <RecordVisual frame={frame} />
+        ) : frame.kind === "linked" ? (
+          <ListVisual frame={frame} />
         ) : (
           <StringVisual frame={frame} />
         )}

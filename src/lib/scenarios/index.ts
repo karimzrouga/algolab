@@ -59,6 +59,12 @@ import {
   lireModifierUnChamp,
   tableauDenregistrements,
 } from "./enregistrements";
+import {
+  insererUneListe,
+  parcourirUneListe,
+  parcourirUneListeDouble,
+  supprimerUneListeDouble,
+} from "./listes";
 import { triABulles, triParInsertion, triParSelection } from "./tri";
 import { rechercheDichotomique, rechercheSequentielle } from "./recherche";
 
@@ -110,6 +116,10 @@ export const SCENARIOS: AnyScenario[] = [
   declarerUnEnregistrement,
   lireModifierUnChamp,
   tableauDenregistrements,
+  parcourirUneListe,
+  insererUneListe,
+  parcourirUneListeDouble,
+  supprimerUneListeDouble,
   triABulles,
   triParSelection,
   triParInsertion,

@@ -17,6 +17,7 @@ import {
   IconCondition,
   IconFunction,
   IconHome,
+  IconList,
   IconLoop,
   IconMatrix,
   IconProcedure,
@@ -43,6 +44,7 @@ const CATEGORY_ICONS: Record<CategoryId, typeof IconHome> = {
   matrices: IconMatrix,
   chaines: IconText,
   enregistrements: IconRecord,
+  listes: IconList,
   tri: IconSort,
   recherche: IconSearch,
 };

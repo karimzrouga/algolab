@@ -438,6 +438,52 @@ function FinalValues({ frame }: { frame: Frame }) {
       </div>
     );
   }
+  if (frame.kind === "linked") {
+    const chain: number[] = [];
+    let cur: number | null = frame.head;
+    let guard = 0;
+    while (cur !== null && guard <= frame.nodes.length) {
+      chain.push(cur);
+      cur = frame.nodes[cur]?.next ?? null;
+      guard++;
+    }
+    const chainText =
+      chain
+        .map((i) => frame.nodes[i].value)
+        .join(" → ") + (chain.length > 0 ? " → ∅" : "∅");
+    return (
+      <div className="space-y-1.5">
+        <p className="font-mono">
+          liste = <strong>{chainText}</strong>
+        </p>
+        <p className="text-sm text-muted">
+          {frame.doubly
+            ? "Liste doublement chaînée : chaque nœud pointe vers son suivant et son précédent."
+            : "Liste chaînée : chaque nœud pointe uniquement vers son suivant."}
+        </p>
+        {frame.status === "found" && (
+          <p className="font-sans font-semibold text-ok-ink">
+            ✓ Valeur trouvée dans la liste
+          </p>
+        )}
+        {frame.status === "notfound" && (
+          <p className="font-sans font-semibold text-danger-ink">
+            ✕ Fin de liste (∅) : la valeur est absente
+          </p>
+        )}
+        {frame.status === "done" && (
+          <p className="font-sans font-semibold text-ok-ink">
+            ✓ Opération terminée
+          </p>
+        )}
+        {frame.aux.map((a) => (
+          <p key={a.name}>
+            {a.name} = <strong>{a.value}</strong>
+          </p>
+        ))}
+      </div>
+    );
+  }
   return (
     <div className="space-y-1.5">
       <p>

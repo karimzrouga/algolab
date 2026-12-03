@@ -24,6 +24,7 @@ export type CategoryId =
   | "matrices"
   | "chaines"
   | "enregistrements"
+  | "listes"
   | "tri"
   | "recherche";
 
@@ -123,6 +124,14 @@ export const CATEGORIES: CategoryMeta[] = [
     tagline: "Regrouper des données hétérogènes",
     description:
       "Déclarer un type avec plusieurs champs, lire et modifier un champ, puis parcourir un tableau d'enregistrements.",
+  },
+  {
+    id: "listes",
+    label: "Listes chaînées",
+    href: "/lecons/parcourir-une-liste-chainee",
+    tagline: "Relier des nœuds en mémoire",
+    description:
+      "Parcourir une liste chaînée de nœuds, insérer un élément à une position donnée, puis travailler avec une liste doublement chaînée (sens direct et indirect, suppression avec mise à jour des deux pointeurs).",
   },
   {
     id: "tri",

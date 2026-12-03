@@ -21,10 +21,12 @@ export function Controls({
   state,
   dispatch,
   disabled,
+  className = "",
 }: {
   state: PlayerState;
   dispatch: Dispatch<PlayerAction>;
   disabled: boolean;
+  className?: string;
 }) {
   const total = state.total;
   const atStart = state.index <= 0;
@@ -34,7 +36,10 @@ export function Controls({
   return (
     <section
       aria-label="Commandes de simulation"
-      className="card sticky bottom-0 z-20 p-3 md:static md:p-4"
+      className={[
+        "card sticky bottom-0 z-20 p-3 max-md:pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:static md:p-4",
+        className,
+      ].join(" ")}
     >
       <div className="flex flex-wrap items-center gap-2">
         <button

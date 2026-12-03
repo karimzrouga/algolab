@@ -29,7 +29,7 @@ export function MatrixVisual({ frame }: { frame: MatrixFrame }) {
 
   return (
     <div className="flex w-full flex-col items-center gap-4">
-      <div className="inline-flex flex-col gap-1.5">
+      <div className="scroll-area inline-flex max-w-full flex-col gap-1.5 overflow-x-auto">
         <div className="flex gap-1.5 pl-7">
           {Array.from({ length: frame.cols }, (_, j) => (
             <span

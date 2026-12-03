@@ -36,7 +36,10 @@ export function Header({ onMenu }: { onMenu: () => void }) {
           <IconMenu />
         </button>
 
-        <Link href="/" className="flex items-center gap-2.5 min-w-0">
+        <Link
+          href="/"
+          className="flex min-h-11 items-center gap-2.5 min-w-0 [@media(pointer:fine)]:min-h-0"
+        >
           <AlgoMark className="hidden sm:block" />
           <span className="min-w-0">
             <span className="block font-title text-xl font-bold leading-none tracking-tight">
@@ -50,7 +53,10 @@ export function Header({ onMenu }: { onMenu: () => void }) {
 
         <div className="ml-auto flex items-center gap-2">
           {chapter ? (
-            <span className="chip chip-accent" title="Chapitre actuel">
+            <span
+              className="chip chip-accent hidden sm:inline-flex"
+              title="Chapitre actuel"
+            >
               {chapter}
             </span>
           ) : (
@@ -60,7 +66,7 @@ export function Header({ onMenu }: { onMenu: () => void }) {
           )}
 
           <span
-            className="chip"
+            className="chip whitespace-nowrap"
             title={
               chapter
                 ? "Progression dans le chapitre actuel"

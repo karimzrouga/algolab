@@ -151,6 +151,9 @@ export default function ReferencePage() {
             </tbody>
           </table>
         </div>
+        <p className="mt-2 text-xs font-semibold text-muted sm:hidden">
+          Faites glisser le tableau vers la droite →
+        </p>
       </section>
 
       <section aria-labelledby="complexite">
@@ -189,6 +192,9 @@ export default function ReferencePage() {
             </tbody>
           </table>
         </div>
+        <p className="mt-2 text-xs font-semibold text-muted sm:hidden">
+          Faites glisser le tableau vers la droite →
+        </p>
         <p className="mt-4 text-sm text-muted">
           Retrouvez ces algorithmes en action dans{" "}
           <Link

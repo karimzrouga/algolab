@@ -62,6 +62,11 @@ h4 {
   color: var(--color-navy);
 }
 
+/* Composants dans la couche « components » : les utilitaires Tailwind
+   (couche « utilities », plus haute) doivent pouvoir les surcharger
+   (hidden, md:hidden, px-*, text-* …) au lieu de perdre contre eux. */
+@layer components {
+
 /* ---------- motifs discrets (maths / programmation) ---------- */
 .pattern-grid {
   background-image: linear-gradient(to right, rgba(22, 35, 63, 0.05) 1px, transparent 1px),
@@ -222,7 +227,10 @@ h4 {
   border-color: var(--color-accent-ink);
 }
 
+/* position:relative : les .sr-only (absolus) des cartes doivent être
+   clippés par le conteneur, sinon ils font défiler tout le document. */
 .scroll-area {
+  position: relative;
   scrollbar-width: thin;
   scrollbar-color: var(--color-line-strong) transparent;
 }
@@ -304,6 +312,8 @@ input[type="range"].step-range::-moz-range-thumb {
   cursor: pointer;
 }
 
+} /* fin @layer components */
+
 /* préférences de mouvement : OS ou réglage utilisateur */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -321,4 +331,56 @@ html[data-motion="off"] *::after {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
+}
+
+/* ---------- confort mobile / tactile ---------- */
+@media (pointer: coarse) {
+  /* cibles tactiles : 44 px recommandés (iOS/Android) */
+  .btn,
+  [role="tab"] {
+    min-height: 44px;
+  }
+
+  /* gros doigts sur le sélecteur de langage */
+  [aria-label="Choisir le langage"] button {
+    min-height: 40px;
+  }
+
+  select.field-input {
+    min-height: 44px;
+  }
+
+  /* iOS : un corps < 16 px déclenche le zoom au focus */
+  .field-input {
+    font-size: 16px;
+  }
+
+  /* curseur d'étapes : zone de glisser de 32 px, pouce de 26 px */
+  input[type="range"].step-range {
+    height: 32px;
+    background: transparent;
+  }
+
+  input[type="range"].step-range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-line);
+  }
+
+  input[type="range"].step-range::-webkit-slider-thumb {
+    width: 26px;
+    height: 26px;
+    margin-top: -10px;
+  }
+
+  input[type="range"].step-range::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-line);
+  }
+
+  input[type="range"].step-range::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+  }
 }

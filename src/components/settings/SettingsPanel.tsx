@@ -78,7 +78,7 @@ export function SettingsPanel() {
             type="checkbox"
             checked={animations}
             onChange={(e) => update({ animations: e.target.checked })}
-            className="h-5 w-5 accent-accent-ink"
+            className="h-6 w-6 accent-accent-ink"
           />
           <span className="text-sm font-semibold text-navy">
             Animer les transitions de la simulation

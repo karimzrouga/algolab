@@ -11,6 +11,7 @@ export function DataEditor({
   onChange,
   onApply,
   onExample,
+  className = "",
 }: {
   scenario: AnyScenario;
   draft: Record<string, string>;
@@ -19,11 +20,12 @@ export function DataEditor({
   onChange: (key: string, value: string) => void;
   onApply: () => void;
   onExample: () => void;
+  className?: string;
 }) {
   return (
     <section
       aria-label="Données de la simulation"
-      className="card p-4 md:p-5"
+      className={["card p-4 md:p-5", className].join(" ")}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-title text-base font-bold md:text-lg">

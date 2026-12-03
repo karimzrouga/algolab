@@ -73,7 +73,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [open]);
 
   return (
-    <div className="flex min-h-screen bg-ivory">
+    <div className="flex min-h-dvh bg-ivory">
       <aside
         className={[
           "sticky top-0 hidden h-screen shrink-0 overflow-y-auto border-r border-line bg-paper/70 transition-all duration-200 md:block",

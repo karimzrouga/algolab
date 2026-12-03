@@ -41,7 +41,10 @@ export default async function LessonPage({
           aria-label="Fil d'ariane"
           className="flex flex-wrap items-center gap-2 text-xs font-semibold text-muted"
         >
-          <Link href="/lecons" className="hover:text-accent-ink">
+          <Link
+            href="/lecons"
+            className="py-1.5 hover:text-accent-ink"
+          >
             Leçons
           </Link>
           <span aria-hidden>›</span>

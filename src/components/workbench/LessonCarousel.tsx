@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { lessons } from "@/lib/scenarios";
 import { categoryLabel } from "@/lib/scenarios/types";
 import { useProgress } from "@/lib/simulation/progress";
@@ -18,6 +18,16 @@ export function LessonCarousel({ activeId }: { activeId: string }) {
   };
 
   const activeIndex = ALL_LESSONS.findIndex((l) => l.id === activeId);
+  const activeCardRef = useRef<HTMLAnchorElement>(null);
+
+  // Au montage, centre la leçon active plutôt que de rester au début.
+  useEffect(() => {
+    const el = activeCardRef.current;
+    const box = scroller.current;
+    if (!el || !box) return;
+    const left = el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2;
+    box.scrollTo({ left: Math.max(0, left), behavior: "auto" });
+  }, [activeId]);
 
   return (
     <section
@@ -65,7 +75,7 @@ export function LessonCarousel({ activeId }: { activeId: string }) {
             scrollByCards(-1);
           }
         }}
-        className="scroll-area flex snap-x gap-3 overflow-x-auto px-4 py-4"
+        className="scroll-area flex snap-x gap-3 overflow-x-auto scroll-pl-[calc((100%_-_14rem)/2)] px-4 py-4"
       >
         {ALL_LESSONS.map((lesson) => {
           const pct = progress.completed[lesson.id] ?? 0;
@@ -74,10 +84,11 @@ export function LessonCarousel({ activeId }: { activeId: string }) {
             <Link
               key={lesson.id}
               href={`/lecons/${lesson.id}`}
+              ref={active ? activeCardRef : undefined}
               role="listitem"
               aria-current={active ? "true" : undefined}
               className={[
-                "flex w-56 shrink-0 snap-start flex-col gap-2 rounded-xl border-2 p-3 transition-colors",
+                "relative flex w-56 shrink-0 snap-start flex-col gap-2 rounded-xl border-2 p-3 transition-colors",
                 active
                   ? "border-accent bg-accent-soft"
                   : "border-line bg-white hover:border-accent/60 hover:bg-accent-soft/40",

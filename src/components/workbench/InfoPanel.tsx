@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
   CODE_LANGS,
   type CodeLang,
@@ -54,7 +54,7 @@ function CodeList({
     return <p className="text-sm text-muted">Code indisponible.</p>;
   }
   return (
-    <ol className="scroll-area max-h-[46vh] overflow-auto rounded-lg border border-line bg-white/70 py-1 font-mono text-[12.5px] leading-relaxed">
+    <ol className="scroll-area overflow-auto rounded-lg border border-line bg-white/70 py-1 font-mono text-[12.5px] leading-relaxed lg:max-h-[46vh]">
       {lines.map((line, i) => (
         <li
           key={i}
@@ -88,6 +88,7 @@ export function InfoPanel({
   index,
   total,
   lastFrame,
+  className = "",
 }: {
   scenario: AnyScenario;
   frame: Frame | null;
@@ -95,9 +96,27 @@ export function InfoPanel({
   index: number;
   total: number;
   lastFrame: Frame | null;
+  className?: string;
 }) {
   const [tab, setTab] = useState<TabId>("explication");
   const [lang, setLang] = useState<CodeLang>("Pseudocode");
+  const tablistRef = useRef<HTMLDivElement>(null);
+
+  // Sur mobile, la barre d'onglets peut défiler : on garde l'onglet actif visible.
+  useEffect(() => {
+    const bar = tablistRef.current;
+    if (!bar) return;
+    const el = bar.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!el) return;
+    if (el.offsetLeft < bar.scrollLeft) {
+      bar.scrollTo({ left: Math.max(0, el.offsetLeft - 8), behavior: "auto" });
+    } else if (el.offsetLeft + el.offsetWidth > bar.scrollLeft + bar.clientWidth) {
+      bar.scrollTo({
+        left: el.offsetLeft + el.offsetWidth - bar.clientWidth + 8,
+        behavior: "auto",
+      });
+    }
+  }, [tab]);
 
   const onTabKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const idx = TABS.findIndex((t) => t.id === tab);
@@ -116,13 +135,17 @@ export function InfoPanel({
   return (
     <section
       aria-label="Panneau de cours"
-      className="card flex min-h-0 flex-col overflow-hidden lg:max-h-[calc(100vh-9rem)] lg:sticky lg:top-20"
+      className={[
+        "card flex min-h-0 flex-col overflow-hidden lg:sticky lg:top-20 lg:max-h-[calc(100dvh-9rem)]",
+        className,
+      ].join(" ")}
     >
       <div
+        ref={tablistRef}
         role="tablist"
         aria-label="Sections du cours"
         onKeyDown={onTabKey}
-        className="flex shrink-0 gap-1 border-b border-line px-2 pt-2"
+        className="flex shrink-0 gap-1 overflow-x-auto border-b border-line px-2 pt-2"
       >
         {TABS.map((t) => (
           <button
@@ -135,7 +158,7 @@ export function InfoPanel({
             tabIndex={tab === t.id ? 0 : -1}
             onClick={() => setTab(t.id)}
             className={[
-              "rounded-t-lg px-2.5 py-2 text-xs font-bold transition-colors sm:text-sm",
+              "shrink-0 whitespace-nowrap rounded-t-lg px-2.5 py-2 text-xs font-bold transition-colors sm:text-sm",
               tab === t.id
                 ? "bg-accent-soft text-accent-ink"
                 : "text-muted hover:bg-accent-soft/50 hover:text-accent-ink",
@@ -222,7 +245,7 @@ export function InfoPanel({
                   onClick={() => setLang(l)}
                   aria-pressed={lang === l}
                   className={[
-                    "rounded-full border px-3 py-1 text-xs font-bold transition-colors",
+                    "rounded-full border px-3 py-1.5 text-xs font-bold transition-colors",
                     lang === l
                       ? "border-accent-ink bg-accent-ink text-white"
                       : "border-line-strong bg-paper text-navy-soft hover:bg-accent-soft",

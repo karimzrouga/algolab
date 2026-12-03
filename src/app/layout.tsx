@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Barlow_Semi_Condensed, Inter } from "next/font/google";
 import "./globals.css";
 import { SettingsProvider } from "@/lib/settings";
@@ -24,6 +24,13 @@ export const metadata: Metadata = {
   },
   description:
     "AlgoLab : site pédagogique interactif pour visualiser l'exécution des algorithmes étape par étape — variables, conditions, boucles, procédures, fonctions, récursivité, pointeurs, tableaux, matrices, chaînes, enregistrements, tris et recherches.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#f8f4ea",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

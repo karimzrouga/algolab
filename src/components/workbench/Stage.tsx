@@ -15,16 +15,18 @@ export function Stage({
   frame,
   index,
   total,
+  className = "",
 }: {
   scenario: AnyScenario;
   frame: Frame | null;
   index: number;
   total: number;
+  className?: string;
 }) {
   return (
     <section
       aria-label="Zone de simulation"
-      className="card relative overflow-hidden"
+      className={["card relative overflow-hidden", className].join(" ")}
     >
       <div
         aria-hidden
@@ -45,7 +47,7 @@ export function Stage({
         </span>
       </div>
 
-      <div className="relative flex min-h-[300px] flex-col items-center justify-center px-4 py-6 md:px-6">
+      <div className="relative flex min-h-[300px] flex-col items-center justify-center px-4 py-6 [@media(max-height:560px)]:min-h-[220px] md:px-6">
         {!frame ? (
           <div className="flex max-w-md flex-col items-center gap-3 text-center">
             <IconAlert width={30} height={30} className="text-accent-ink" />

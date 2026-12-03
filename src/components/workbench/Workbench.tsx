@@ -120,32 +120,20 @@ export function Workbench({ scenarioId }: { scenarioId: string }) {
 
   return (
     <div className="mx-auto flex w-full max-w-[1520px] flex-col gap-4 px-3 py-4 md:px-6 md:py-6">
-      <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(340px,400px)]">
-        <div className="flex min-w-0 flex-col gap-4">
-          <Stage
-            scenario={scenario}
-            frame={frame}
-            index={player.index}
-            total={player.total}
-          />
-          <Controls
-            state={player}
-            dispatch={dispatch}
-            disabled={frames.length === 0}
-          />
-          <DataEditor
-            scenario={scenario}
-            draft={draft}
-            errors={errors}
-            dirty={dirty}
-            onChange={(key, value) =>
-              setDraft((prev) => ({ ...prev, [key]: value }))
-            }
-            onApply={apply}
-            onExample={useExample}
-          />
-        </div>
-
+      <div className="flex min-w-0 flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(340px,400px)]">
+        <Stage
+          scenario={scenario}
+          frame={frame}
+          index={player.index}
+          total={player.total}
+          className="min-w-0 lg:col-start-1 lg:row-start-1"
+        />
+        <Controls
+          state={player}
+          dispatch={dispatch}
+          disabled={frames.length === 0}
+          className="min-w-0 lg:col-start-1 lg:row-start-2"
+        />
         <InfoPanel
           scenario={scenario}
           frame={frame}
@@ -153,6 +141,19 @@ export function Workbench({ scenarioId }: { scenarioId: string }) {
           index={player.index}
           total={player.total}
           lastFrame={lastFrame}
+          className="min-w-0 lg:col-start-2 lg:row-span-3 lg:row-start-1"
+        />
+        <DataEditor
+          scenario={scenario}
+          draft={draft}
+          errors={errors}
+          dirty={dirty}
+          onChange={(key, value) =>
+            setDraft((prev) => ({ ...prev, [key]: value }))
+          }
+          onApply={apply}
+          onExample={useExample}
+          className="min-w-0 lg:col-start-1 lg:row-start-3"
         />
       </div>
 

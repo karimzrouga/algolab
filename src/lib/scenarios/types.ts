@@ -105,7 +105,7 @@ export const CATEGORIES: CategoryMeta[] = [
     href: "/lecons/parcourir-une-matrice",
     tagline: "Des tableaux à deux dimensions",
     description:
-      "Parcourir une grille, trier ses lignes, insérer ou supprimer une valeur et rechercher (séquentielle ou dichotomique) dans les lignes triées.",
+      "Parcourir une grille, trier ses lignes, insérer ou supprimer une valeur, calculer une somme, une transposée ou un produit, puis rechercher (séquentielle ou dichotomique) dans les lignes triées.",
   },
   {
     id: "chaines",

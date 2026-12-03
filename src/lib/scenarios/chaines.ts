@@ -11,7 +11,7 @@ interface ChaineInput {
 
 export const manipulerUneChaine: Scenario<ChaineInput> = {
   id: "manipuler-une-chaine",
-  lesson: 36,
+  lesson: 39,
   title: "Manipuler une chaîne",
   category: "chaines",
   objective:

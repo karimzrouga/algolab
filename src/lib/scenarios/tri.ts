@@ -67,12 +67,12 @@ const malOrdre = (a: number, b: number, o: Ordre) =>
   o === "croissant" ? a > b : a < b;
 
 /* ------------------------------------------------------------------ */
-/* 37. Tri à bulles                                                    */
+/* 40. Tri à bulles                                                    */
 /* ------------------------------------------------------------------ */
 
 export const triABulles: Scenario<TriInput> = {
   id: "tri-a-bulles",
-  lesson: 37,
+  lesson: 40,
   title: "Trier avec le tri à bulles",
   category: "tri",
   objective:
@@ -316,12 +316,12 @@ export const triABulles: Scenario<TriInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 38. Tri par sélection                                               */
+/* 41. Tri par sélection                                               */
 /* ------------------------------------------------------------------ */
 
 export const triParSelection: Scenario<TriInput> = {
   id: "tri-par-selection",
-  lesson: 38,
+  lesson: 41,
   title: "Trier par sélection",
   category: "tri",
   objective:
@@ -605,12 +605,12 @@ export const triParSelection: Scenario<TriInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 39. Tri par insertion                                               */
+/* 42. Tri par insertion                                               */
 /* ------------------------------------------------------------------ */
 
 export const triParInsertion: Scenario<TriInput> = {
   id: "tri-par-insertion",
-  lesson: 39,
+  lesson: 42,
   title: "Trier par insertion",
   category: "tri",
   objective:

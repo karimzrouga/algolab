@@ -16,7 +16,7 @@ export default function LessonsPage() {
           Toutes les leçons
         </h1>
         <p className="mt-2 max-w-2xl text-muted">
-          Quarante-et-un leçons guidées, chacune avec une simulation interactive,
+          Quarante-quatre leçons guidées, chacune avec une simulation interactive,
           un pseudocode et des exemples en C, Python, Java, TypeScript et
           JavaScript. Votre progression est enregistrée automatiquement dans ce
           navigateur.

@@ -101,12 +101,12 @@ const parseMatriceInput = (
 };
 
 /* ------------------------------------------------------------------ */
-/* 34. Recherche séquentielle dans une matrice                         */
+/* 37. Recherche séquentielle dans une matrice                         */
 /* ------------------------------------------------------------------ */
 
 export const rechercheSequentielleMatrice: Scenario<MatriceBaseInput> = {
   id: "recherche-sequentielle-matrice",
-  lesson: 34,
+  lesson: 37,
   title: "Recherche séquentielle dans une matrice",
   category: "matrices",
   objective:
@@ -351,12 +351,12 @@ export const rechercheSequentielleMatrice: Scenario<MatriceBaseInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 35. Recherche dichotomique dans une matrice                         */
+/* 38. Recherche dichotomique dans une matrice                         */
 /* ------------------------------------------------------------------ */
 
 export const rechercheDichotomiqueMatrice: Scenario<MatriceBaseInput> = {
   id: "recherche-dichotomique-matrice",
-  lesson: 35,
+  lesson: 38,
   title: "Recherche dichotomique dans une matrice",
   category: "matrices",
   objective:

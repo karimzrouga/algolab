@@ -45,6 +45,11 @@ import {
   trierLesLignes,
 } from "./matrice-operations";
 import {
+  produitDeuxMatrices,
+  sommeDeuxMatrices,
+  transposeUneMatrice,
+} from "./matrice-calculs";
+import {
   rechercheDichotomiqueMatrice,
   rechercheSequentielleMatrice,
 } from "./matrice-recherche";
@@ -91,6 +96,9 @@ export const SCENARIOS: AnyScenario[] = [
   trierLesLignes,
   insererDansUneMatrice,
   supprimerDansUneMatrice,
+  sommeDeuxMatrices,
+  transposeUneMatrice,
+  produitDeuxMatrices,
   rechercheSequentielleMatrice,
   rechercheDichotomiqueMatrice,
   manipulerUneChaine,

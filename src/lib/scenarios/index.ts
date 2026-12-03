@@ -67,6 +67,12 @@ import {
 } from "./listes";
 import { triABulles, triParInsertion, triParSelection } from "./tri";
 import { rechercheDichotomique, rechercheSequentielle } from "./recherche";
+import { empilerEtDepiler, enfilerEtDefiler, inverserAvecUnePile } from "./piles";
+import {
+  chercherDansUnArbre,
+  insererDansUnArbre,
+  parcourirUnArbre,
+} from "./arbres";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /** Scénario dont l'entrée typée est masquée (utilisé par l'interface). */
@@ -120,6 +126,12 @@ export const SCENARIOS: AnyScenario[] = [
   insererUneListe,
   parcourirUneListeDouble,
   supprimerUneListeDouble,
+  empilerEtDepiler,
+  enfilerEtDefiler,
+  inverserAvecUnePile,
+  parcourirUnArbre,
+  chercherDansUnArbre,
+  insererDansUnArbre,
   triABulles,
   triParSelection,
   triParInsertion,

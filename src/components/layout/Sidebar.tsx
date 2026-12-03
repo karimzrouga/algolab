@@ -27,7 +27,9 @@ import {
   IconSearch,
   IconSettings,
   IconSort,
+  IconStack,
   IconText,
+  IconTree,
   IconVariable,
   IconPointer,
 } from "./icons";
@@ -45,6 +47,8 @@ const CATEGORY_ICONS: Record<CategoryId, typeof IconHome> = {
   chaines: IconText,
   enregistrements: IconRecord,
   listes: IconList,
+  piles: IconStack,
+  arbres: IconTree,
   tri: IconSort,
   recherche: IconSearch,
 };

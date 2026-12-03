@@ -194,11 +194,77 @@ export interface LinkedFrame extends FrameBase {
   aux: AuxVar[];
 }
 
+/** Une case de pile ou de file : la valeur stockée (∅ = case vide). */
+export type StackCell = number | string | null;
+
+/** Pile (LIFO) : cases empilées, le sommet est la dernière case occupée. */
+export interface StackFrame extends FrameBase {
+  kind: "stack";
+  /** cases de la pile (index 0 = bas de la pile) */
+  cells: StackCell[];
+  /** index du sommet (-1 = pile vide) */
+  top: number;
+  /** case en cours (empilement / dépilement) */
+  active: number | null;
+  /** dernière opération (badge avant → après) */
+  change?: { index: number; op: "empiler" | "dépiler"; value: string } | null;
+  status: "run" | "done";
+  aux: AuxVar[];
+}
+
+/** File (FIFO) : on écrit côté queue et on lit côté tête. */
+export interface QueueFrame extends FrameBase {
+  kind: "queue";
+  /** cases de la file (index 0 = côté lecture / tête) */
+  cells: StackCell[];
+  /** index de la prochaine lecture (défilement) */
+  head: number;
+  /** index de la dernière écriture (-1 = file vide) */
+  tail: number;
+  /** case en cours (enfilage / défilage) */
+  active: number | null;
+  /** dernière opération (badge avant → après) */
+  change?: { index: number; op: "enfiler" | "défiler"; value: string } | null;
+  status: "run" | "done";
+  aux: AuxVar[];
+}
+
+/** Nœud d'un arbre binaire : une valeur + au plus deux enfants. */
+export interface TreeNode {
+  value: number;
+  left: number | null;
+  right: number | null;
+}
+
+export interface TreeFrame extends FrameBase {
+  kind: "tree";
+  /** emplacement de la racine (∅ = arbre vide) */
+  root: number | null;
+  /** tous les nœuds, indexés par emplacement */
+  nodes: TreeNode[];
+  /** nœud courant pendant la descente (∅ = hors arbre) */
+  active: number | null;
+  /** emplacements déjà traités (✓ sur le nœud) */
+  visited: number[];
+  /** dernier enfant ou valeur lié (badge avant → après) */
+  change?: {
+    node: number;
+    link: "valeur" | "gauche" | "droite";
+    from: string;
+    to: string;
+  } | null;
+  status: "run" | "found" | "notfound" | "done";
+  aux: AuxVar[];
+}
+
 export type Frame =
   | VariablesFrame
   | CellsFrame
   | MatrixFrame
   | StringFrame
   | RecordFrame
-  | LinkedFrame;
+  | LinkedFrame
+  | StackFrame
+  | QueueFrame
+  | TreeFrame;
 export type FrameKind = Frame["kind"];

@@ -10,6 +10,8 @@ import { MatrixVisual } from "./visuals/MatrixVisual";
 import { RecordVisual } from "./visuals/RecordVisual";
 import { StringVisual } from "./visuals/StringVisual";
 import { ListVisual } from "./visuals/ListVisual";
+import { PileFileVisual } from "./visuals/PileFileVisual";
+import { TreeVisual } from "./visuals/TreeVisual";
 
 export function Stage({
   scenario,
@@ -70,6 +72,10 @@ export function Stage({
           <RecordVisual frame={frame} />
         ) : frame.kind === "linked" ? (
           <ListVisual frame={frame} />
+        ) : frame.kind === "stack" || frame.kind === "queue" ? (
+          <PileFileVisual frame={frame} />
+        ) : frame.kind === "tree" ? (
+          <TreeVisual frame={frame} />
         ) : (
           <StringVisual frame={frame} />
         )}

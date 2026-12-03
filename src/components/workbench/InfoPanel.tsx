@@ -484,6 +484,88 @@ function FinalValues({ frame }: { frame: Frame }) {
       </div>
     );
   }
+  if (frame.kind === "stack") {
+    const content = frame.cells.slice(0, frame.top + 1);
+    return (
+      <div className="space-y-1.5">
+        <p className="font-mono">
+          pile = <strong>[{content.join(", ")}]</strong>
+        </p>
+        <p className="text-sm text-muted">
+          Pile (LIFO) : sommet en {frame.top}, taille {frame.top + 1}.
+        </p>
+        {frame.status === "done" && (
+          <p className="font-sans font-semibold text-ok-ink">
+            ✓ Opération terminée
+          </p>
+        )}
+        {frame.aux.map((a) => (
+          <p key={a.name}>
+            {a.name} = <strong>{a.value}</strong>
+          </p>
+        ))}
+      </div>
+    );
+  }
+  if (frame.kind === "queue") {
+    const content = frame.cells.slice(frame.head, frame.tail + 1);
+    return (
+      <div className="space-y-1.5">
+        <p className="font-mono">
+          file = <strong>[{content.join(", ")}]</strong>
+        </p>
+        <p className="text-sm text-muted">
+          File (FIFO) : tête {frame.head}, queue {frame.tail}, taille{" "}
+          {Math.max(0, frame.tail - frame.head + 1)}.
+        </p>
+        {frame.status === "done" && (
+          <p className="font-sans font-semibold text-ok-ink">
+            ✓ Opération terminée
+          </p>
+        )}
+        {frame.aux.map((a) => (
+          <p key={a.name}>
+            {a.name} = <strong>{a.value}</strong>
+          </p>
+        ))}
+      </div>
+    );
+  }
+  if (frame.kind === "tree") {
+    return (
+      <div className="space-y-1.5">
+        <p className="font-mono">
+          arbre = <strong>{frame.nodes.length} nœud(s)</strong>, racine ={" "}
+          <strong>
+            {frame.root === null ? "∅" : `#${frame.root} (valeur ${frame.nodes[frame.root].value})`}
+          </strong>
+        </p>
+        <p className="text-sm text-muted">
+          Arbre binaire de recherche : gauche &lt; nœud &lt; droite.
+        </p>
+        {frame.status === "found" && (
+          <p className="font-sans font-semibold text-ok-ink">
+            ✓ Valeur trouvée dans l&apos;arbre
+          </p>
+        )}
+        {frame.status === "notfound" && (
+          <p className="font-sans font-semibold text-danger-ink">
+            ✕ Fin de branche (∅) : la valeur est absente
+          </p>
+        )}
+        {frame.status === "done" && (
+          <p className="font-sans font-semibold text-ok-ink">
+            ✓ Opération terminée
+          </p>
+        )}
+        {frame.aux.map((a) => (
+          <p key={a.name}>
+            {a.name} = <strong>{a.value}</strong>
+          </p>
+        ))}
+      </div>
+    );
+  }
   return (
     <div className="space-y-1.5">
       <p>

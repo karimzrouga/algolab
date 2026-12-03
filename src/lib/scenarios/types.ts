@@ -25,6 +25,8 @@ export type CategoryId =
   | "chaines"
   | "enregistrements"
   | "listes"
+  | "piles"
+  | "arbres"
   | "tri"
   | "recherche";
 
@@ -132,6 +134,22 @@ export const CATEGORIES: CategoryMeta[] = [
     tagline: "Relier des nœuds en mémoire",
     description:
       "Parcourir une liste chaînée de nœuds, insérer un élément à une position donnée, puis travailler avec une liste doublement chaînée (sens direct et indirect, suppression avec mise à jour des deux pointeurs).",
+  },
+  {
+    id: "piles",
+    label: "Piles et files",
+    href: "/lecons/empiler-et-depiler",
+    tagline: "LIFO et FIFO",
+    description:
+      "Empiler et dépiler une pile (dernier arrivé, premier sorti), enfiler et défiler une file (premier arrivé, premier sorti), puis appliquer la pile pour inverser une chaîne de caractères.",
+  },
+  {
+    id: "arbres",
+    label: "Arbres binaires",
+    href: "/lecons/parcourir-un-arbre-binaire",
+    tagline: "Des données qui se ramifient",
+    description:
+      "Parcours infixe d'un arbre binaire, recherche dans un arbre binaire de recherche, puis insertion d'une valeur à la bonne place (avec gestion des doublons).",
   },
   {
     id: "tri",

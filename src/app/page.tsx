@@ -16,7 +16,9 @@ import {
   IconRecursion,
   IconSearch,
   IconSort,
+  IconStack,
   IconText,
+  IconTree,
   IconVariable,
 } from "@/components/layout/icons";
 
@@ -33,6 +35,8 @@ const CATEGORY_ICONS = {
   chaines: IconText,
   enregistrements: IconRecord,
   listes: IconList,
+  piles: IconStack,
+  arbres: IconTree,
   tri: IconSort,
   recherche: IconSearch,
 } as const;

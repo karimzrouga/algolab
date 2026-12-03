@@ -94,6 +94,30 @@ export function IconList(props: IconProps) {
   );
 }
 
+/** Pile : des cases empilées les unes sur les autres. */
+export function IconStack(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <rect x="4.5" y="4" width="15" height="4.6" rx="1.5" />
+      <rect x="4.5" y="9.7" width="15" height="4.6" rx="1.5" />
+      <rect x="4.5" y="15.4" width="15" height="4.6" rx="1.5" />
+      <path d="M12 1.8v1.6M10.4 2.9 12 1.6l1.6 1.3" />
+    </svg>
+  );
+}
+
+/** Arbre binaire : une racine reliée à deux enfants. */
+export function IconTree(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <circle cx="12" cy="5" r="2.4" />
+      <circle cx="5.5" cy="18" r="2.4" />
+      <circle cx="18.5" cy="18" r="2.4" />
+      <path d="M12 7.4 6.6 15.8M12 7.4l5.4 8.4" />
+    </svg>
+  );
+}
+
 export function IconSort(props: IconProps) {
   return (
     <svg {...base(props)}>

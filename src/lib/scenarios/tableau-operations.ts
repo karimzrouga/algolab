@@ -5,7 +5,7 @@ import { javaMain } from "./codegen";
 import { L, type Scenario } from "./types";
 
 const cellsBase = (values: number[]): FrameContent<CellsFrame> => ({
-  values,
+  values: [...values],
   display: "cells",
   active: null,
   compared: null,

@@ -44,7 +44,7 @@ const parseTri = (raw: Record<string, string>) => {
 };
 
 const base = (values: number[], ordre: Ordre): FrameContent<CellsFrame> => ({
-  values,
+  values: [...values],
   display: "bars",
   ascending: ordre === "croissant",
   active: null,

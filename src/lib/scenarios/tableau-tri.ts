@@ -44,7 +44,7 @@ const parseTriTableau = (raw: Record<string, string>) => {
 };
 
 const base = (values: number[], ordre: Ordre): FrameContent<CellsFrame> => ({
-  values,
+  values: [...values],
   display: "cells",
   ascending: ordre === "croissant",
   active: null,

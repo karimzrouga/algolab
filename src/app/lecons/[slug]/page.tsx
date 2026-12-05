@@ -5,6 +5,15 @@ import { getScenario, lessons } from "@/lib/scenarios";
 import { categoryLabel } from "@/lib/scenarios/types";
 import { Workbench } from "@/components/workbench/Workbench";
 import { IconPrev, IconNext } from "@/components/layout/icons";
+import { JsonLd } from "@/components/seo/JsonLd";
+import {
+  SITE_LANG,
+  SITE_NAME,
+  absoluteUrl,
+  metaDescription,
+  openGraph,
+  twitterCard,
+} from "@/lib/site";
 
 export function generateStaticParams() {
   return lessons().map((l) => ({ slug: l.id }));
@@ -16,9 +25,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const scenario = getScenario(slug);
   if (!scenario) return { title: "Leçon introuvable" };
+  const description = metaDescription(scenario.objective);
+  const path = `/lecons/${scenario.id}`;
   return {
     title: scenario.title,
-    description: scenario.objective,
+    description,
+    alternates: { canonical: path },
+    openGraph: openGraph({ path, title: scenario.title, description }),
+    twitter: twitterCard({ title: scenario.title, description }),
   };
 }
 
@@ -34,8 +48,42 @@ export default async function LessonPage({
   const prev = i > 0 ? all[i - 1] : null;
   const next = i < all.length - 1 ? all[i + 1] : null;
 
+  const path = `/lecons/${scenario.id}`;
+  const description = metaDescription(scenario.objective);
+  const categoryName = categoryLabel(scenario.category);
+
+  const lessonJsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      name: scenario.title,
+      description,
+      url: absoluteUrl(path),
+      inLanguage: SITE_LANG,
+      learningResourceType: "Leçon interactive",
+      educationalLevel: "Débutant à intermédiaire",
+      isAccessibleForFree: true,
+      about: categoryName,
+      provider: {
+        "@type": "EducationalOrganization",
+        name: SITE_NAME,
+        url: absoluteUrl("/"),
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Accueil", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "Toutes les leçons", item: absoluteUrl("/lecons") },
+        { "@type": "ListItem", position: 3, name: scenario.title, item: absoluteUrl(path) },
+      ],
+    },
+  ];
+
   return (
     <div className="flex flex-col gap-4">
+      <JsonLd data={lessonJsonLd} />
       <div className="mx-auto flex w-full max-w-[1520px] flex-col gap-3 px-3 pt-4 md:px-6">
         <nav
           aria-label="Fil d'ariane"

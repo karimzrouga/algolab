@@ -1,8 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/scenarios/types";
 import { SCENARIOS } from "@/lib/scenarios";
 import { SortDemo } from "@/components/home/SortDemo";
 import { ResumeSection } from "@/components/home/ResumeSection";
+import { JsonLd } from "@/components/seo/JsonLd";
+import {
+  SITE_DESCRIPTION,
+  SITE_LANG,
+  SITE_NAME,
+  SITE_URL,
+  openGraph,
+  twitterCard,
+} from "@/lib/site";
 import {
   IconArray,
   IconCondition,
@@ -59,9 +69,37 @@ const STEPS = [
   },
 ];
 
+const HOME_DESCRIPTION =
+  "Apprenez les algorithmes en visualisant leur exécution : saisissez vos données, lancez la simulation et laissez chaque étape s'expliquer en français.";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: openGraph({
+    path: "/",
+    title: `${SITE_NAME} — Comprendre. Simuler. Programmer.`,
+    description: HOME_DESCRIPTION,
+  }),
+  twitter: twitterCard({
+    title: `${SITE_NAME} — Comprendre. Simuler. Programmer.`,
+    description: HOME_DESCRIPTION,
+  }),
+};
+
+const HOME_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  alternateName: `${SITE_NAME} — Comprendre. Simuler. Programmer.`,
+  url: SITE_URL,
+  inLanguage: SITE_LANG,
+  description: SITE_DESCRIPTION,
+};
+
 export default function HomePage() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-8 md:px-6 md:py-12">
+      <JsonLd data={HOME_JSON_LD} />
+
       {/* Hero */}
       <section className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr]">
         <div>

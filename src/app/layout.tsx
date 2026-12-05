@@ -3,6 +3,7 @@ import { Barlow_Semi_Condensed, Inter } from "next/font/google";
 import "./globals.css";
 import { SettingsProvider } from "@/lib/settings";
 import { AppShell } from "@/components/layout/AppShell";
+import { SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const titleFont = Barlow_Semi_Condensed({
   subsets: ["latin"],
@@ -18,12 +19,31 @@ const bodyFont = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "AlgoLab — Comprendre. Simuler. Programmer.",
-    template: "%s · AlgoLab",
+    default: `${SITE_NAME} — Comprendre. Simuler. Programmer.`,
+    template: `%s · ${SITE_NAME}`,
   },
-  description:
-    "AlgoLab : site pédagogique interactif pour visualiser l'exécution des algorithmes étape par étape — variables, conditions, boucles, procédures, fonctions, récursivité, pointeurs, tableaux, matrices, chaînes, enregistrements, listes chaînées, piles et files, arbres binaires, tris et recherches.",
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    siteName: SITE_NAME,
+    locale: SITE_LOCALE,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export const viewport: Viewport = {

@@ -1,11 +1,43 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_LANG, SITE_NAME, absoluteUrl, openGraph, twitterCard } from "@/lib/site";
+
+const PATH = "/reference";
+const DESCRIPTION =
+  "Glossaire, syntaxe (pseudocode, C, Python) et notions de complexité utilisées dans les simulations AlgoLab.";
 
 export const metadata: Metadata = {
   title: "Référence",
-  description:
-    "Glossaire, syntaxe (pseudocode, C, Python) et notions de complexité utilisées dans les simulations AlgoLab.",
+  description: DESCRIPTION,
+  alternates: { canonical: PATH },
+  openGraph: openGraph({ path: PATH, title: "Référence", description: DESCRIPTION }),
+  twitter: twitterCard({ title: "Référence", description: DESCRIPTION }),
 };
+
+const REFERENCE_JSON_LD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Référence",
+    url: absoluteUrl(PATH),
+    inLanguage: SITE_LANG,
+    description: DESCRIPTION,
+    isPartOf: {
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: absoluteUrl("/"),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Accueil", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Référence", item: absoluteUrl(PATH) },
+    ],
+  },
+];
 
 const SYNTAX: { concept: string; pseudo: string; c: string; py: string }[] = [
   {
@@ -79,6 +111,7 @@ const GLOSSARY: { term: string; def: string }[] = [
 export default function ReferencePage() {
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-8 md:px-6 md:py-12">
+      <JsonLd data={REFERENCE_JSON_LD} />
       <header className="mb-8">
         <span className="chip">Mémento</span>
         <h1 className="mt-3 font-title text-3xl font-bold md:text-4xl">

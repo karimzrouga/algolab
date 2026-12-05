@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
 import { SettingsPanel } from "@/components/settings/SettingsPanel";
+import { openGraph, twitterCard } from "@/lib/site";
+
+const PATH = "/parametres";
+const DESCRIPTION =
+  "Réglez la vitesse des simulations, les animations et votre progression.";
 
 export const metadata: Metadata = {
   title: "Paramètres",
-  description:
-    "Réglez la vitesse des simulations, les animations et votre progression.",
+  description: DESCRIPTION,
+  alternates: { canonical: PATH },
+  // Page utilitaire sans intérêt pour la recherche : on l'exclut de l'indexation.
+  robots: { index: false, follow: true },
+  openGraph: openGraph({ path: PATH, title: "Paramètres", description: DESCRIPTION }),
+  twitter: twitterCard({ title: "Paramètres", description: DESCRIPTION }),
 };
 
 export default function SettingsPage() {

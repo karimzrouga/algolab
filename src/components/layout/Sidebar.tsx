@@ -15,7 +15,9 @@ import {
   IconArray,
   IconBook,
   IconCondition,
+  IconDivide,
   IconFunction,
+  IconGraph,
   IconHome,
   IconList,
   IconLoop,
@@ -51,6 +53,8 @@ const CATEGORY_ICONS: Record<CategoryId, typeof IconHome> = {
   arbres: IconTree,
   tri: IconSort,
   recherche: IconSearch,
+  graphes: IconGraph,
+  diviser: IconDivide,
 };
 
 export interface NavItem {

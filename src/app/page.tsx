@@ -16,7 +16,9 @@ import {
 import {
   IconArray,
   IconCondition,
+  IconDivide,
   IconFunction,
+  IconGraph,
   IconList,
   IconLoop,
   IconMatrix,
@@ -49,6 +51,8 @@ const CATEGORY_ICONS = {
   arbres: IconTree,
   tri: IconSort,
   recherche: IconSearch,
+  graphes: IconGraph,
+  diviser: IconDivide,
 } as const;
 
 const STEPS = [

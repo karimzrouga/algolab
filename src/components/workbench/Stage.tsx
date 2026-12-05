@@ -12,6 +12,7 @@ import { StringVisual } from "./visuals/StringVisual";
 import { ListVisual } from "./visuals/ListVisual";
 import { PileFileVisual } from "./visuals/PileFileVisual";
 import { TreeVisual } from "./visuals/TreeVisual";
+import { GraphVisual } from "./visuals/GraphVisual";
 
 export function Stage({
   scenario,
@@ -76,6 +77,8 @@ export function Stage({
           <PileFileVisual frame={frame} />
         ) : frame.kind === "tree" ? (
           <TreeVisual frame={frame} />
+        ) : frame.kind === "graph" ? (
+          <GraphVisual frame={frame} />
         ) : (
           <StringVisual frame={frame} />
         )}

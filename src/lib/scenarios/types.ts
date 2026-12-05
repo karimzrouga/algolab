@@ -28,7 +28,9 @@ export type CategoryId =
   | "piles"
   | "arbres"
   | "tri"
-  | "recherche";
+  | "recherche"
+  | "graphes"
+  | "diviser";
 
 export interface CategoryMeta {
   id: CategoryId;
@@ -166,6 +168,22 @@ export const CATEGORIES: CategoryMeta[] = [
     tagline: "Trouver une valeur",
     description:
       "Recherche séquentielle et recherche dichotomique avec les limites gauche, milieu et droite.",
+  },
+  {
+    id: "graphes",
+    label: "Graphes",
+    href: "/lecons/representer-un-graphe",
+    tagline: "Des nœuds reliés par des arêtes",
+    description:
+      "Représenter un graphe (matrice et listes d'adjacence), le parcourir en largeur ou en profondeur, puis trouver le plus court chemin avec l'algorithme de Dijkstra.",
+  },
+  {
+    id: "diviser",
+    label: "Diviser pour régner",
+    href: "/lecons/tri-fusion",
+    tagline: "Scinder le problème en sous-problèmes",
+    description:
+      "Trier par fusion et par rapide en scindant le tableau en deux moitiés, puis calculer une puissance rapidement en divisant l'exposant par deux à chaque étape.",
   },
 ];
 

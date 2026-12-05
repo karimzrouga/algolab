@@ -73,6 +73,17 @@ import {
   insererDansUnArbre,
   parcourirUnArbre,
 } from "./arbres";
+import {
+  parcourirEnLargeur,
+  parcourirEnProfondeur,
+  plusCourtChemin,
+  representerUnGraphe,
+} from "./graphes";
+import {
+  exponentiationRapide,
+  triFusion,
+  triRapide,
+} from "./diviser";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /** Scénario dont l'entrée typée est masquée (utilisé par l'interface). */
@@ -137,6 +148,13 @@ export const SCENARIOS: AnyScenario[] = [
   triParInsertion,
   rechercheSequentielle,
   rechercheDichotomique,
+  representerUnGraphe,
+  parcourirEnLargeur,
+  parcourirEnProfondeur,
+  plusCourtChemin,
+  triFusion,
+  triRapide,
+  exponentiationRapide,
 ].sort((a, b) => a.lesson - b.lesson);
 
 export const TOTAL_LESSONS = SCENARIOS.length;

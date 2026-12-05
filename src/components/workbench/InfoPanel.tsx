@@ -350,6 +350,8 @@ export function InfoPanel({
   );
 }
 
+const distText = (d: number | null): string => (d === null ? "∞" : String(d));
+
 function FinalValues({ frame }: { frame: Frame }) {
   if (frame.kind === "variables") {
     return (
@@ -556,6 +558,42 @@ function FinalValues({ frame }: { frame: Frame }) {
         {frame.status === "done" && (
           <p className="font-sans font-semibold text-ok-ink">
             ✓ Opération terminée
+          </p>
+        )}
+        {frame.aux.map((a) => (
+          <p key={a.name}>
+            {a.name} = <strong>{a.value}</strong>
+          </p>
+        ))}
+      </div>
+    );
+  }
+  if (frame.kind === "graph") {
+    return (
+      <div className="space-y-1.5">
+        <p className="font-mono">
+          graphe = <strong>{frame.n} nœuds</strong>,{" "}
+          <strong>
+            {frame.edges.length} arête(s)
+          </strong>
+        </p>
+        <p className="text-sm text-muted">
+          Graphe non orienté : les arêtes se lisent dans les deux sens.
+        </p>
+        {frame.dist !== null && (
+          <p className="font-mono">
+            dist ={" "}
+            <strong>[{frame.dist.map((d) => distText(d)).join(", ")}]</strong>
+          </p>
+        )}
+        {frame.path && frame.path.length > 1 && (
+          <p className="font-mono">
+            chemin = <strong>{frame.path.join(" → ")}</strong>
+          </p>
+        )}
+        {frame.status === "done" && (
+          <p className="font-sans font-semibold text-ok-ink">
+            ✓ Parcours terminé
           </p>
         )}
         {frame.aux.map((a) => (

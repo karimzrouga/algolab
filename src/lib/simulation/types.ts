@@ -257,6 +257,40 @@ export interface TreeFrame extends FrameBase {
   aux: AuxVar[];
 }
 
+/** Arête d'un graphe non orienté : deux extrémités + poids éventuel. */
+export interface GraphEdge {
+  /** première extrémité (index de nœud) */
+  u: number;
+  /** seconde extrémité */
+  v: number;
+  /** poids de l'arête (∅ = arête non pondérée) */
+  weight: number | null;
+}
+
+export interface GraphFrame extends FrameBase {
+  kind: "graph";
+  /** nombre de nœuds (indices 0..n-1) */
+  n: number;
+  /** arêtes présentes (croissent au fil des étapes pour la représentation) */
+  edges: GraphEdge[];
+  /** nœud courant (∅ = hors graphe) */
+  active: number | null;
+  /** nœuds déjà visités */
+  visited: number[];
+  /** file (BFS) ou pile (DFS) : nœuds en attente */
+  queue: number[];
+  /** distances de Dijkstra (∅ = ∞) ; null si non utilisé */
+  dist: (number | null)[] | null;
+  /** arêtes mises en évidence (arbre de parcours, chemin final) */
+  marked: [number, number][];
+  /** nœuds du plus court chemin source → cible (null si non utilisé) */
+  path: number[] | null;
+  /** dernier changement (badge avant → après) */
+  change?: { label: string; from: string; to: string } | null;
+  status: "run" | "found" | "notfound" | "done";
+  aux: AuxVar[];
+}
+
 export type Frame =
   | VariablesFrame
   | CellsFrame
@@ -266,5 +300,6 @@ export type Frame =
   | LinkedFrame
   | StackFrame
   | QueueFrame
-  | TreeFrame;
+  | TreeFrame
+  | GraphFrame;
 export type FrameKind = Frame["kind"];

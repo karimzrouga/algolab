@@ -118,6 +118,30 @@ export function IconTree(props: IconProps) {
   );
 }
 
+/** Graphe : trois nœuds reliés par des arêtes (un triangle ouvert). */
+export function IconGraph(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <circle cx="5.5" cy="6.5" r="2.4" />
+      <circle cx="18.5" cy="6.5" r="2.4" />
+      <circle cx="12" cy="18" r="2.4" />
+      <path d="M7.9 6.5h8.2M6.8 8.7 10.6 15.9M17.2 8.7 13.4 15.9" />
+    </svg>
+  );
+}
+
+/** Diviser pour régner : un rectangle scindé en deux par un trait. */
+export function IconDivide(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+      <path d="M12 5.5v13" strokeDasharray="2.4 2.4" />
+      <path d="M7.2 12h2.6M14.2 12h2.6" />
+      <path d="m9 10.2 1.8 1.8L9 13.8M15 10.2l-1.8 1.8 1.8 1.8" />
+    </svg>
+  );
+}
+
 export function IconSort(props: IconProps) {
   return (
     <svg {...base(props)}>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LessonsList } from "@/components/lessons/LessonsList";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { SCENARIOS } from "@/lib/scenarios";
+import { CATALOG } from "@/lib/scenarios/catalog";
 import {
   SITE_LANG,
   SITE_NAME,
@@ -33,7 +33,7 @@ const LESSONS_JSON_LD = [
     url: absoluteUrl(PATH),
     inLanguage: SITE_LANG,
     description: DESCRIPTION,
-    numberOfItems: SCENARIOS.length,
+    numberOfItems: CATALOG.length,
     isPartOf: {
       "@type": "WebSite",
       name: SITE_NAME,
@@ -60,7 +60,7 @@ export default function LessonsPage() {
           Toutes les leçons
         </h1>
         <p className="mt-2 max-w-2xl text-muted">
-          {SCENARIOS.length} leçons guidées, chacune avec une simulation
+          {CATALOG.length} leçons guidées, chacune avec une simulation
           interactive, un pseudocode et des exemples en C, Python, Java,
           TypeScript et JavaScript. Votre progression est enregistrée
           automatiquement dans ce navigateur.

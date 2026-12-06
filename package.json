@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "sync:lessons": "node scripts/sync-lessons.mjs"
   },
   "dependencies": {
     "motion": "^14.14.0",

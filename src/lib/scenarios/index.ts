@@ -1,4 +1,5 @@
-import type { CategoryId, Lesson, Scenario } from "./types";
+import type { CategoryId, Scenario } from "./types";
+import { CATALOG } from "./catalog";
 import {
   affecterUneValeur,
   comprendreUneVariable,
@@ -163,16 +164,6 @@ export function getScenario(id: string): AnyScenario | undefined {
   return SCENARIOS.find((s) => s.id === id);
 }
 
-export function lessons(): Lesson[] {
-  return SCENARIOS.map((s) => ({
-    lesson: s.lesson,
-    id: s.id,
-    title: s.title,
-    category: s.category,
-    objective: s.objective,
-  }));
-}
-
 export function scenariosOfCategory(category: CategoryId): AnyScenario[] {
   return SCENARIOS.filter((s) => s.category === category);
 }
@@ -182,11 +173,45 @@ export function firstScenarioOfCategory(category: CategoryId): AnyScenario {
   return list[0] ?? SCENARIOS[0];
 }
 
-export function categoryProgress(
-  category: CategoryId,
-  completed: Record<string, number>,
-): { done: number; total: number } {
-  const list = scenariosOfCategory(category);
-  const done = list.filter((s) => (completed[s.id] ?? 0) >= 100).length;
-  return { done, total: list.length };
+/**
+ * Vérifie que le catalogue léger (importé par les composants client afin de
+ * ne pas embarquer toutes les simulations dans leur bundle) décrit
+ * exactement les mêmes leçons que ce registre complet.
+ *
+ * Appelé par `generateStaticParams` : si une métadonnée est modifiée d'un
+ * seul côté, `next build` échoue au lieu de livrer un site incohérent.
+ * Régénérez les fichiers avec `npm run sync:lessons`.
+ */
+export function assertCatalogConsistent(): void {
+  const describe = (l: {
+    lesson: number;
+    id: string;
+    title: string;
+    category: string;
+    objective: string;
+  }) => `${l.lesson}|${l.id}|${l.title}|${l.category}|${l.objective}`;
+
+  const fromCatalog = CATALOG.map(describe);
+  const fromScenarios = SCENARIOS.map(describe);
+
+  if (
+    fromCatalog.length !== fromScenarios.length ||
+    fromCatalog.some((line, i) => line !== fromScenarios[i])
+  ) {
+    const i = fromCatalog.findIndex(
+      (line, index) => line !== fromScenarios[index],
+    );
+    throw new Error(
+      "Le catalogue léger (src/lib/scenarios/catalog.ts) ne correspond pas " +
+        "aux simulations : écart dès la leçon " +
+        (i + 1) +
+        " — catalogue « " +
+        (fromCatalog[i] ?? "absent") +
+        " » / registre « " +
+        (fromScenarios[i] ?? "absent") +
+        " ». Exécutez `npm run sync:lessons`.",
+    );
+  }
 }
+
+export { categoryProgress, lessons } from "./catalog";

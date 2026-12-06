@@ -87,7 +87,9 @@ export function usePlayer(total: number, speed: Speed) {
   const [state, dispatch] = useReducer(
     playerReducer,
     speed,
-    initialPlayerState,
+    // Initialisation avec le total déjà connu : le HTML rendu par le serveur
+    // affiche alors le bon nombre d'étapes dès le premier rendu.
+    (s) => ({ ...initialPlayerState(s), total: Math.max(0, total) }),
   );
 
   useEffect(() => {

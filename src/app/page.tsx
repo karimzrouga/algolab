@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/scenarios/types";
-import { SCENARIOS } from "@/lib/scenarios";
+import { CATALOG } from "@/lib/scenarios/catalog";
 import { SortDemo } from "@/components/home/SortDemo";
 import { ResumeSection } from "@/components/home/ResumeSection";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -140,7 +140,7 @@ export default function HomePage() {
                 Leçons
               </dt>
               <dd className="font-title text-3xl font-bold text-navy">
-                {SCENARIOS.length}
+                {CATALOG.length}
               </dd>
             </div>
             <div>
@@ -148,7 +148,7 @@ export default function HomePage() {
                 Algorithmes simulés
               </dt>
               <dd className="font-title text-3xl font-bold text-navy">
-                {SCENARIOS.length}
+                {CATALOG.length}
               </dd>
             </div>
             <div>
@@ -202,7 +202,7 @@ export default function HomePage() {
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CATEGORIES.map((cat) => {
             const Icon = CATEGORY_ICONS[cat.id];
-            const count = SCENARIOS.filter((s) => s.category === cat.id).length;
+            const count = CATALOG.filter((s) => s.category === cat.id).length;
             return (
               <Link
                 key={cat.id}

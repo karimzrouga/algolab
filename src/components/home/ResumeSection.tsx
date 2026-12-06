@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { getScenario } from "@/lib/scenarios";
+import { lessonById } from "@/lib/scenarios/catalog";
 import { categoryLabel } from "@/lib/scenarios/types";
 import { useProgress } from "@/lib/simulation/progress";
 import { IconPlay } from "@/components/layout/icons";
@@ -9,7 +9,7 @@ import { IconPlay } from "@/components/layout/icons";
 export function ResumeSection() {
   const progress = useProgress();
   const lastId = progress.lastLesson;
-  const scenario = lastId ? getScenario(lastId) : undefined;
+  const scenario = lastId ? lessonById(lastId) : undefined;
   const pct = lastId ? (progress.completed[lastId] ?? 0) : 0;
 
   return (

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { CATEGORIES, categoryLabel } from "@/lib/scenarios/types";
-import { SCENARIOS } from "@/lib/scenarios";
+import { CATALOG } from "@/lib/scenarios/catalog";
 import { useProgress } from "@/lib/simulation/progress";
 
 export function LessonsList() {
@@ -11,7 +11,7 @@ export function LessonsList() {
   return (
     <div className="flex flex-col gap-10">
       {CATEGORIES.map((cat) => {
-        const list = SCENARIOS.filter((s) => s.category === cat.id);
+        const list = CATALOG.filter((s) => s.category === cat.id);
         if (list.length === 0) return null;
         return (
           <section key={cat.id} aria-labelledby={`cat-${cat.id}`}>

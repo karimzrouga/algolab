@@ -6,9 +6,9 @@ import { useState } from "react";
 import { CATEGORIES, type CategoryId } from "@/lib/scenarios/types";
 import {
   categoryProgress,
-  getScenario,
-  scenariosOfCategory,
-} from "@/lib/scenarios";
+  lessonById,
+  lessonsOfCategory,
+} from "@/lib/scenarios/catalog";
 import { useProgress } from "@/lib/simulation/progress";
 import {
   AlgoMark,
@@ -90,7 +90,7 @@ export const NAV_ITEMS: NavItem[] = [
 export function categoryFromPath(pathname: string): CategoryId | null {
   const match = /^\/lecons\/([^/?#]+)/.exec(pathname);
   if (!match) return null;
-  return getScenario(match[1])?.category ?? null;
+  return lessonById(match[1])?.category ?? null;
 }
 
 function simpleActive(item: NavItem, pathname: string) {
@@ -227,7 +227,7 @@ export function SidebarNav({
 
       {CATEGORIES.map((cat) => {
         const Icon = CATEGORY_ICONS[cat.id];
-        const list = scenariosOfCategory(cat.id);
+        const list = lessonsOfCategory(cat.id);
         const { done, total } = categoryProgress(
           cat.id,
           progress.completed,

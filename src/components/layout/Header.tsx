@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { AlgoMark, IconMenu, IconSettings } from "./icons";
 import { categoryFromPath } from "./Sidebar";
 import { categoryLabel } from "@/lib/scenarios/types";
-import { SCENARIOS } from "@/lib/scenarios";
+import { CATALOG } from "@/lib/scenarios/catalog";
 import { useProgress } from "@/lib/simulation/progress";
 
 export function Header({ onMenu }: { onMenu: () => void }) {
@@ -15,12 +15,12 @@ export function Header({ onMenu }: { onMenu: () => void }) {
 
   const chapter = category ? categoryLabel(category) : null;
   const chapterLessons = category
-    ? SCENARIOS.filter((s) => s.category === category)
+    ? CATALOG.filter((s) => s.category === category)
     : [];
   const doneInChapter = chapterLessons.filter(
     (s) => (progress.completed[s.id] ?? 0) >= 100,
   ).length;
-  const totalDone = SCENARIOS.filter(
+  const totalDone = CATALOG.filter(
     (s) => (progress.completed[s.id] ?? 0) >= 100,
   ).length;
 
@@ -86,7 +86,7 @@ export function Header({ onMenu }: { onMenu: () => void }) {
               <>
                 <strong className="font-bold">{totalDone}</strong>
                 <span className="text-muted">/</span>
-                {SCENARIOS.length} leçons
+                {CATALOG.length} leçons
               </>
             )}
           </span>

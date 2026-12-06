@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { lessons } from "@/lib/scenarios";
+import { lessons } from "@/lib/scenarios/catalog";
 import { categoryLabel } from "@/lib/scenarios/types";
 import { useProgress } from "@/lib/simulation/progress";
 import { IconNext, IconPrev } from "@/components/layout/icons";

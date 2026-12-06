@@ -245,6 +245,28 @@ export interface Scenario<TInput = unknown> {
   inputHint?: string;
 }
 
+/**
+ * Partie sérialisable d'une simulation : tout sauf les trois fonctions
+ * (`validate`, `generate`, `code`), qui ne peuvent pas traverser la
+ * frontière serveur → client.
+ */
+export type ScenarioData = Omit<Scenario, "validate" | "generate" | "code">;
+
+/**
+ * État complet transmis par la page de leçon au client.
+ *
+ * Le serveur calcule les images et le code pour les valeurs d'exemple afin
+ * que la simulation soit déjà rendue dans le HTML : aucun écran de
+ * chargement, aucune attente du JavaScript pour voir la première étape.
+ * Le client charge ensuite le module de la simulation en arrière-plan pour
+ * activer la validation et la régénération après édition des données.
+ */
+export interface InitialSimulation {
+  data: ScenarioData;
+  frames: Frame[];
+  code: Record<CodeLang, CodeLine[]>;
+}
+
 export type CounterKeyShown =
   | "iterations"
   | "comparisons"

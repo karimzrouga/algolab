@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { lessons } from "@/lib/scenarios";
+import { lessons } from "@/lib/scenarios/catalog";
 import { SITE_URL } from "@/lib/site";
 
 /**

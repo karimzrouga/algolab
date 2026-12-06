@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { getScenario } from "@/lib/scenarios";
+import type { AnyScenario } from "@/lib/scenarios";
+import { loadScenario } from "@/lib/scenarios/loaders";
+import type { InitialSimulation } from "@/lib/scenarios/types";
 import {
   recordVisit,
   setLessonProgress,
@@ -14,35 +16,117 @@ import { InfoPanel } from "./InfoPanel";
 import { LessonCarousel } from "./LessonCarousel";
 import { Stage } from "./Stage";
 
-export function Workbench({ scenarioId }: { scenarioId: string }) {
-  const scenario = getScenario(scenarioId);
+function FailureState({ onRetry }: { onRetry: () => void }) {
+  return (
+    <div className="mx-auto max-w-lg px-4 py-16 text-center">
+      <h1 className="font-title text-2xl font-bold">Simulation indisponible</h1>
+      <p className="mt-2 text-muted">
+        La simulation n&apos;a pas pu être téléchargée. Vérifiez votre
+        connexion puis réessayez.
+      </p>
+      <button type="button" className="btn btn-primary mt-4" onClick={onRetry}>
+        Réessayer
+      </button>
+    </div>
+  );
+}
+
+/**
+ * Charge la simulation en arrière-plan.
+ *
+ * Le contenu est déjà rendu par le serveur (`initial`) : aucun écran de
+ * chargement. Le module n'est nécessaire que pour valider et régénérer les
+ * images après édition des données.
+ */
+export function Workbench({
+  scenarioId,
+  initial,
+}: {
+  scenarioId: string;
+  initial: InitialSimulation;
+}) {
+  const [mod, setMod] = useState<AnyScenario | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let alive = true;
+    loadScenario(scenarioId)
+      .then((scenario) => {
+        if (!alive) return;
+        if (scenario) setMod(scenario);
+        else setFailed(true);
+      })
+      .catch(() => {
+        if (alive) setFailed(true);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [scenarioId, attempt]);
+
+  if (failed) return <FailureState onRetry={() => setAttempt((a) => a + 1)} />;
+
+  return (
+    <WorkbenchBody
+      key={scenarioId}
+      scenarioId={scenarioId}
+      initial={initial}
+      mod={mod}
+    />
+  );
+}
+
+function WorkbenchBody({
+  scenarioId,
+  initial,
+  mod,
+}: {
+  scenarioId: string;
+  initial: InitialSimulation;
+  mod: AnyScenario | null;
+}) {
   const { speed } = useSettings();
 
   const [draft, setDraft] = useState<Record<string, string>>(
-    scenario?.defaults ?? {},
+    initial.data.defaults,
   );
   const [applied, setApplied] = useState<Record<string, string>>(
-    scenario?.defaults ?? {},
+    initial.data.defaults,
   );
 
+  // Tant que le module n'est pas chargé, les fonctions de repli renvoient
+  // l'état calculé par le serveur.
+  const scenario: AnyScenario = useMemo<AnyScenario>(() => {
+    if (mod) return mod;
+    return {
+      ...initial.data,
+      validate: () => ({ ok: false, errors: [] }),
+      generate: () => initial.frames,
+      code: () => initial.code,
+    };
+  }, [mod, initial]);
+
   const draftCheck = useMemo(
-    () => (scenario ? scenario.validate(draft) : null),
-    [scenario, draft],
+    () => (mod ? mod.validate(draft) : null),
+    [mod, draft],
   );
   const appliedCheck = useMemo(
-    () => (scenario ? scenario.validate(applied) : null),
-    [scenario, applied],
+    () => (mod ? mod.validate(applied) : null),
+    [mod, applied],
   );
 
   const frames = useMemo(() => {
-    if (!scenario || !appliedCheck || !appliedCheck.ok) return [];
+    if (!appliedCheck) return initial.frames;
+    if (!appliedCheck.ok) return [];
     return scenario.generate(appliedCheck.value);
-  }, [scenario, appliedCheck]);
+  }, [scenario, appliedCheck, initial.frames]);
 
   const code = useMemo(() => {
-    if (!scenario || !appliedCheck || !appliedCheck.ok) return null;
+    if (!appliedCheck) return initial.code;
+    if (!appliedCheck.ok) return null;
     return scenario.code(appliedCheck.value);
-  }, [scenario, appliedCheck]);
+  }, [scenario, appliedCheck, initial.code]);
 
   const [player, dispatch] = usePlayer(frames.length, speed);
   const frame = frames[player.index] ?? null;
@@ -50,15 +134,14 @@ export function Workbench({ scenarioId }: { scenarioId: string }) {
 
   // Mémorise la leçon consultée + la progression (max conservé)
   useEffect(() => {
-    if (!scenario) return;
-    recordVisit(scenario.id);
-  }, [scenario]);
+    recordVisit(scenarioId);
+  }, [scenarioId]);
 
   useEffect(() => {
-    if (!scenario || frames.length === 0) return;
+    if (frames.length === 0) return;
     const pct = Math.round(((player.index + 1) / frames.length) * 100);
-    setLessonProgress(scenario.id, pct);
-  }, [scenario, frames.length, player.index]);
+    setLessonProgress(scenarioId, pct);
+  }, [scenarioId, frames.length, player.index]);
 
   // Raccourcis clavier de la simulation
   useEffect(() => {
@@ -91,20 +174,8 @@ export function Workbench({ scenarioId }: { scenarioId: string }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [dispatch, player.status]);
 
-  if (!scenario) {
-    return (
-      <div className="mx-auto max-w-lg px-4 py-16 text-center">
-        <h1 className="font-title text-2xl font-bold">Leçon introuvable</h1>
-        <p className="mt-2 text-muted">
-          Cette leçon n&apos;existe pas encore. Revenez à la liste des leçons.
-        </p>
-      </div>
-    );
-  }
-
   const errors = draftCheck && !draftCheck.ok ? draftCheck.errors : [];
-  const dirty =
-    JSON.stringify(draft) !== JSON.stringify(applied);
+  const dirty = JSON.stringify(draft) !== JSON.stringify(applied);
 
   const apply = () => {
     if (!draftCheck || !draftCheck.ok) return;
@@ -113,8 +184,8 @@ export function Workbench({ scenarioId }: { scenarioId: string }) {
   };
 
   const useExample = () => {
-    setDraft(scenario.defaults);
-    setApplied(scenario.defaults);
+    setDraft(initial.data.defaults);
+    setApplied(initial.data.defaults);
     dispatch({ type: "reset" });
   };
 
@@ -148,6 +219,7 @@ export function Workbench({ scenarioId }: { scenarioId: string }) {
           draft={draft}
           errors={errors}
           dirty={dirty}
+          pending={!mod}
           onChange={(key, value) =>
             setDraft((prev) => ({ ...prev, [key]: value }))
           }
@@ -157,7 +229,7 @@ export function Workbench({ scenarioId }: { scenarioId: string }) {
         />
       </div>
 
-      <LessonCarousel activeId={scenario.id} />
+      <LessonCarousel activeId={scenarioId} />
     </div>
   );
 }

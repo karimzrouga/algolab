@@ -8,6 +8,7 @@ export function DataEditor({
   draft,
   errors,
   dirty,
+  pending = false,
   onChange,
   onApply,
   onExample,
@@ -17,6 +18,8 @@ export function DataEditor({
   draft: Record<string, string>;
   errors: string[];
   dirty: boolean;
+  /** La simulation n'est pas encore chargée : la validation est indisponible. */
+  pending?: boolean;
   onChange: (key: string, value: string) => void;
   onApply: () => void;
   onExample: () => void;
@@ -109,7 +112,13 @@ export function DataEditor({
         </ul>
       )}
 
-      {errors.length === 0 && (
+      {pending && (
+        <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-muted">
+          Chargement de la simulation…
+        </p>
+      )}
+
+      {!pending && errors.length === 0 && (
         <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-ok-ink">
           <IconCheck width={14} height={14} /> Données valides — la simulation
           utilisera ces valeurs au prochain démarrage.
@@ -121,14 +130,19 @@ export function DataEditor({
           type="button"
           className="btn btn-primary"
           onClick={onApply}
-          disabled={errors.length > 0}
+          disabled={pending || errors.length > 0}
         >
           Appliquer les valeurs
         </button>
-        <button type="button" className="btn btn-outline" onClick={onExample}>
+        <button
+          type="button"
+          className="btn btn-outline"
+          onClick={onExample}
+          disabled={pending}
+        >
           Exemple
         </button>
-        {dirty && errors.length === 0 && (
+        {dirty && !pending && errors.length === 0 && (
           <span className="chip chip-accent">Modifications non appliquées</span>
         )}
       </div>

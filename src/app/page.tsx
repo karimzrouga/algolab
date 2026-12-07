@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/scenarios/types";
 import { CATALOG } from "@/lib/scenarios/catalog";
-import { SortDemo } from "@/components/home/SortDemo";
+import { AlgoDemo } from "@/components/home/AlgoDemo";
 import { ResumeSection } from "@/components/home/ResumeSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
@@ -162,7 +162,7 @@ export default function HomePage() {
           </dl>
         </div>
 
-        <SortDemo />
+        <AlgoDemo />
       </section>
 
       {/* Comment ça marche */}

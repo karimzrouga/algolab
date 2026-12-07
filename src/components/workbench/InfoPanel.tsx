@@ -8,7 +8,7 @@ import {
 } from "@/lib/scenarios/types";
 import type { AnyScenario } from "@/lib/scenarios";
 import type { Frame } from "@/lib/simulation/types";
-import { COUNTER_LABELS } from "@/lib/simulation/types";
+import { COUNTER_LABELS, varValueText } from "@/lib/simulation/types";
 import { IconBook } from "@/components/layout/icons";
 
 type TabId = "explication" | "pseudocode" | "code" | "resultat";
@@ -360,7 +360,7 @@ function FinalValues({ frame }: { frame: Frame }) {
           <li key={v.name}>
             {v.name} ={" "}
             <strong>
-              {v.initialized ? v.value : "∅ (non initialisée)"}
+              {v.initialized ? varValueText(v) : "∅ (non initialisée)"}
             </strong>
           </li>
         ))}

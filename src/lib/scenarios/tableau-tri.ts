@@ -67,12 +67,12 @@ const malOrdre = (a: number, b: number, o: Ordre) =>
   o === "croissant" ? a > b : a < b;
 
 /* ------------------------------------------------------------------ */
-/* 27. Trier un tableau (tri à bulles)                                  */
+/* 29. Trier un tableau (tri à bulles)                                  */
 /* ------------------------------------------------------------------ */
 
 export const trierUnTableau: Scenario<TriTableauInput> = {
   id: "trier-un-tableau",
-  lesson: 27,
+  lesson: 29,
   title: "Trier un tableau",
   category: "tableaux",
   objective:

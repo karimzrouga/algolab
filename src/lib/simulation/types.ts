@@ -56,6 +56,18 @@ export interface VarCard {
   initialized: boolean;
 }
 
+/**
+ * Texte affiché pour la valeur d'une variable.
+ *
+ * Un réel entier garde sa virgule (`5` s'affiche `5.0`) afin que la lecture
+ * de la carte rappelle toujours le type de la variable.
+ */
+export function varValueText(v: VarCard): string {
+  if (v.value === null) return "∅";
+  if (v.type === "réel" && Number.isInteger(v.value)) return `${v.value}.0`;
+  return String(v.value);
+}
+
 export interface ExprToken {
   text: string;
   role: "operand" | "operator";

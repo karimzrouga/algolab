@@ -1,4 +1,5 @@
 import {
+  err,
   parseIdentifier,
   parseNumber,
   parseNumberList,
@@ -600,7 +601,511 @@ export const affecterUneValeur: Scenario<AffecterInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 4. Évaluer une expression                                           */
+/* 4. Permuter des variables                                           */
+/* ------------------------------------------------------------------ */
+
+type PermMode = "2" | "3";
+
+const PERM_MODES: PermMode[] = ["2", "3"];
+
+interface PermutationInput {
+  mode: PermMode;
+  values: number[];
+}
+
+interface PermState {
+  a: number | null;
+  b: number | null;
+  c: number | null;
+  temp: number | null;
+}
+
+export const permuterDesVariables: Scenario<PermutationInput> = {
+  id: "permuter-des-variables",
+  lesson: 4,
+  title: "Permuter des variables",
+  category: "variables",
+  objective:
+    "Échanger les valeurs de deux variables fait perdre la première dès qu'on la réécrit : on la copie donc d'abord dans une variable temporaire. Le même principe s'étend à une rotation de trois variables, où chaque variable reçoit la valeur de la suivante.",
+  fields: [
+    {
+      key: "mode",
+      label: "Permutation",
+      kind: "select",
+      options: [
+        { value: "2", label: "Échanger deux variables (a ↔ b)" },
+        { value: "3", label: "Rotation de trois variables (a → b → c → a)" },
+      ],
+    },
+    {
+      key: "valeurs",
+      label: "Valeurs initiales",
+      kind: "text",
+      placeholder: "4, 7, 2",
+      help: "Deux valeurs pour l'échange, trois pour la rotation.",
+    },
+  ],
+  defaults: { mode: "3", valeurs: "4, 7, 2" },
+  validate(raw) {
+    const mode = (PERM_MODES as string[]).includes(raw.mode ?? "")
+      ? (raw.mode as PermMode)
+      : "3";
+    const list = parseNumberList(raw.valeurs ?? "", {
+      label: "les valeurs initiales",
+      integers: true,
+      min: -999,
+      max: 999,
+      minCount: 2,
+      maxCount: 3,
+      unique: true,
+    });
+    if (!list.ok) return list;
+    const want = mode === "3" ? 3 : 2;
+    if (list.value.length !== want) {
+      return err([
+        `Le mode ${
+          mode === "3" ? "« rotation de trois variables »" : "« échange de deux variables »"
+        } attend ${want} valeurs, vous en avez saisi ${list.value.length}.`,
+      ]);
+    }
+    return { ok: true, value: { mode, values: list.value } };
+  },
+  generate(input) {
+    const r = recorder<VariablesFrame>("variables");
+    const { mode, values } = input;
+    const three = mode === "3";
+    const a = values[0];
+    const b = values[1];
+    const c = values[2] ?? 0;
+
+    const make = (name: string, value: number | null): VarCard => ({
+      name,
+      type: "entier",
+      value,
+      initialized: value !== null,
+    });
+
+    const st: PermState = { a: null, b: null, c: null, temp: null };
+    const at = (): VarCard[] =>
+      three
+        ? [make("a", st.a), make("b", st.b), make("c", st.c), make("temp", st.temp)]
+        : [make("a", st.a), make("b", st.b), make("temp", st.temp)];
+
+    r.push(
+      "start",
+      three
+        ? "Objectif : faire tourner les valeurs de a, b et c — a reçoit b, b reçoit c, c reçoit a — sans en perdre aucune."
+        : "Objectif : échanger les valeurs de a et b sans perdre l'une des deux.",
+      { vars: at(), change: null, expr: null },
+    );
+
+    st.a = a;
+    r.push("init-a", `Initialisation : a ← ${a}.`, {
+      vars: at(),
+      change: { name: "a", from: "∅", to: fmt(a) },
+      expr: null,
+    });
+    r.bump("assignments");
+
+    st.b = b;
+    r.push("init-b", `Initialisation : b ← ${b}.`, {
+      vars: at(),
+      change: { name: "b", from: "∅", to: fmt(b) },
+      expr: null,
+    });
+    r.bump("assignments");
+
+    if (three) {
+      st.c = c;
+      r.push("init-c", `Initialisation : c ← ${c}.`, {
+        vars: at(),
+        change: { name: "c", from: "∅", to: fmt(c) },
+        expr: null,
+      });
+      r.bump("assignments");
+    }
+
+    st.temp = st.a;
+    r.push(
+      "save",
+      `temp ← a : on copie ${a} dans la variable temporaire. Sans cette copie, la valeur serait perdue à l'instruction suivante.`,
+      { vars: at(), change: { name: "temp", from: "∅", to: fmt(a) }, expr: null },
+    );
+    r.bump("assignments");
+    r.bump("reads");
+
+    st.a = st.b;
+    r.push(
+      "move-a",
+      `a ← b : a reçoit ${b}. L'ancienne valeur de a (${a}) n'est plus dans a — elle est gardée dans temp.`,
+      { vars: at(), change: { name: "a", from: fmt(a), to: fmt(b) }, expr: null },
+    );
+    r.bump("assignments");
+    r.bump("reads");
+
+    if (three) {
+      st.b = st.c;
+      r.push("move-b", `b ← c : b reçoit ${c}.`, {
+        vars: at(),
+        change: { name: "b", from: fmt(b), to: fmt(c) },
+        expr: null,
+      });
+      r.bump("assignments");
+      r.bump("reads");
+
+      st.c = st.temp;
+      r.push(
+        "move-c",
+        `c ← temp : c récupère la valeur mise de côté (${a}). La rotation est terminée.`,
+        { vars: at(), change: { name: "c", from: fmt(c), to: fmt(a) }, expr: null },
+      );
+      r.bump("assignments");
+      r.bump("reads");
+    } else {
+      st.b = st.temp;
+      r.push(
+        "move-b",
+        `b ← temp : b récupère la valeur mise de côté (${a}). L'échange est terminé.`,
+        { vars: at(), change: { name: "b", from: fmt(b), to: fmt(a) }, expr: null },
+      );
+      r.bump("assignments");
+      r.bump("reads");
+    }
+
+    r.print(`a = ${st.a}`);
+    r.print(`b = ${st.b}`);
+    if (three) r.print(`c = ${st.c}`);
+
+    r.push(
+      "read",
+      `Affichage : a = ${st.a}, b = ${st.b}${three ? `, c = ${st.c}` : ""}.`,
+      { vars: at(), change: null, expr: null },
+    );
+    r.bump("reads");
+
+    r.push(
+      "end",
+      three
+        ? `Fin : chaque variable a reçu la valeur de la suivante et c a récupéré celle de a — aucune valeur n'a été perdue grâce à temp.`
+        : `Fin : a et b ont échangé leurs valeurs grâce à la variable temporaire temp.`,
+      { vars: at(), change: null, expr: null },
+    );
+
+    return r.frames;
+  },
+  code(input) {
+    const { mode, values } = input;
+    const three = mode === "3";
+    const a = values[0];
+    const b = values[1];
+    const c = values[2] ?? 0;
+
+    const pseudo = three
+      ? [L("a ← b", "move-a"), L("b ← c", "move-b"), L("c ← temp", "move-c")]
+      : [L("a ← b", "move-a"), L("b ← temp", "move-b")];
+    const cLang = three
+      ? [L("    a = b;", "move-a"), L("    b = c;", "move-b"), L("    c = temp;", "move-c")]
+      : [L("    a = b;", "move-a"), L("    b = temp;", "move-b")];
+    const py = three
+      ? [L("a = b", "move-a"), L("b = c", "move-b"), L("c = temp", "move-c")]
+      : [L("a = b", "move-a"), L("b = temp", "move-b")];
+    const js = three
+      ? [
+          L("a = b;", "move-a"),
+          L("b = c;", "move-b"),
+          L("c = temp;", "move-c"),
+        ]
+      : [L("a = b;", "move-a"), L("b = temp;", "move-b")];
+    const names = three ? ["a", "b", "c"] : ["a", "b"];
+    const writes = names.map((n) => `    printf("%d\\n", ${n});`);
+    const prints = names.map((n) => `print(${n})`);
+    const ecrire = names.map((n) => `ecrire(${n})`);
+    const jwrites = names.map((n) => `System.out.println(${n});`);
+    const logs = names.map((n) => `console.log(${n});`);
+
+    return {
+      Pseudocode: [
+        L("Début", "start"),
+        L(`a ← ${a}`, "init-a"),
+        L(`b ← ${b}`, "init-b"),
+        ...(three ? [L(`c ← ${c}`, "init-c")] : []),
+        L("temp ← a          # copie de sécurité", "save"),
+        ...pseudo,
+        ...ecrire.map((p) => L(p, "read")),
+        L("Fin", "end"),
+      ],
+      C: [
+        L("#include <stdio.h>"),
+        L(""),
+        L("int main(void) {"),
+        L(`    int a = ${a};`, "init-a"),
+        L(`    int b = ${b};`, "init-b"),
+        ...(three ? [L(`    int c = ${c};`, "init-c")] : []),
+        L("    int temp = a;   // copie de sécurité", "save"),
+        ...cLang,
+        ...writes.map((w) => L(w, "read")),
+        L("    return 0;"),
+        L("}"),
+        L(""),
+      ],
+      Python: [
+        L(`a = ${a}`, "init-a"),
+        L(`b = ${b}`, "init-b"),
+        ...(three ? [L(`c = ${c}`, "init-c")] : []),
+        L("temp = a          # copie de sécurité", "save"),
+        ...py,
+        ...prints.map((p) => L(p, "read")),
+      ],
+      Java: javaMain([
+        L(`int a = ${a};`, "init-a"),
+        L(`int b = ${b};`, "init-b"),
+        ...(three ? [L(`int c = ${c};`, "init-c")] : []),
+        L("int temp = a;   // copie de sécurité", "save"),
+        ...cLang.map((l) => L(l.text.trim(), ...(l.keys ?? []))),
+        ...jwrites.map((w) => L(w, "read")),
+      ]),
+      TypeScript: [
+        L(`let a: number = ${a};`, "init-a"),
+        L(`let b: number = ${b};`, "init-b"),
+        ...(three ? [L(`let c: number = ${c};`, "init-c")] : []),
+        L("let temp: number = a;   // copie de sécurité", "save"),
+        ...js,
+        ...logs.map((l) => L(l, "read")),
+      ],
+      JavaScript: [
+        L(`let a = ${a};`, "init-a"),
+        L(`let b = ${b};`, "init-b"),
+        ...(three ? [L(`let c = ${c};`, "init-c")] : []),
+        L("let temp = a;   // copie de sécurité", "save"),
+        ...js,
+        ...logs.map((l) => L(l, "read")),
+      ],
+    };
+  },
+  counters: ["assignments", "reads"],
+  inputHint: "valeurs de a, b, c",
+};
+
+/* ------------------------------------------------------------------ */
+/* 5. Convertir un type (casting)                                      */
+/* ------------------------------------------------------------------ */
+
+type CastSense = "reel-vers-entier" | "entier-vers-reel";
+
+const CAST_SENSES: CastSense[] = ["reel-vers-entier", "entier-vers-reel"];
+
+interface CastingInput {
+  sens: CastSense;
+  value: number;
+}
+
+export const casterUneValeur: Scenario<CastingInput> = {
+  id: "casting",
+  lesson: 5,
+  title: "Convertir un type (casting)",
+  category: "variables",
+  objective:
+    "Un casting convertit une valeur d'un type vers un autre. Le passage d'un entier à un réel (élargissement) conserve toujours la valeur ; le passage d'un réel à un entier (réduction) supprime la partie décimale : c'est une troncature, pas un arrondi.",
+  fields: [
+    {
+      key: "sens",
+      label: "Sens de la conversion",
+      kind: "select",
+      options: [
+        {
+          value: "reel-vers-entier",
+          label: "réel → entier : (int) — tronque la décimale",
+        },
+        {
+          value: "entier-vers-reel",
+          label: "entier → réel : (double) — élargit sans perte",
+        },
+      ],
+    },
+    {
+      key: "valeur",
+      label: "Valeur à convertir",
+      kind: "text",
+      placeholder: "3.7",
+      help: "Un entier pour élargir, un nombre décimal pour tronquer.",
+    },
+  ],
+  defaults: { sens: "reel-vers-entier", valeur: "3.7" },
+  validate(raw) {
+    const sens = (CAST_SENSES as string[]).includes(raw.sens ?? "")
+      ? (raw.sens as CastSense)
+      : "reel-vers-entier";
+    const value = parseNumber(raw.valeur ?? "", {
+      label: "la valeur à convertir",
+      integers: sens === "entier-vers-reel",
+      min: -9999,
+      max: 9999,
+    });
+    if (!value.ok) return value;
+    return { ok: true, value: { sens, value: value.value } };
+  },
+  generate(input) {
+    const r = recorder<VariablesFrame>("variables");
+    const { sens, value } = input;
+    const toInt = sens === "reel-vers-entier";
+    const srcType = toInt ? "réel" : "entier";
+    const dstType = toInt ? "entier" : "réel";
+    const castOp = toInt ? "(int)" : "(double)";
+
+    // Un réel entier s'affiche toujours avec sa virgule (5 → 5.0).
+    const reelText = (n: number): string =>
+      Number.isInteger(n) ? `${n}.0` : fmt(n);
+    const srcText = toInt ? reelText(value) : fmt(value);
+    const truncated = toInt && !Number.isInteger(value);
+    const result = toInt ? Math.trunc(value) : value;
+    const dstText = toInt ? fmt(result) : reelText(result);
+
+    const src: VarCard = { name: "x", type: srcType, value: null, initialized: false };
+    const srcFilled: VarCard = { name: "x", type: srcType, value, initialized: true };
+    const dst: VarCard = { name: "y", type: dstType, value: null, initialized: false };
+    const dstFilled: VarCard = {
+      name: "y",
+      type: dstType,
+      value: result,
+      initialized: true,
+    };
+
+    const castExplain = toInt
+      ? truncated
+        ? `Conversion ${castOp} : ${srcText} → ${dstText}. On supprime la partie décimale : c'est une troncature, pas un arrondi.`
+        : `Conversion ${castOp} : ${srcText} → ${dstText}. Ce réel n'a pas de partie décimale : la conversion ne change rien.`
+      : `Conversion ${castOp} : ${srcText} → ${dstText}. L'élargissement est toujours sûr : la valeur ne change pas, seul le type change.`;
+
+    const castNote = toInt
+      ? truncated
+        ? "La décimale est perdue : elle n'est pas reportée dans l'entier."
+        : "Rien à tronquer."
+      : "Rien n'est perdu : l'entier tient toujours dans le réel.";
+
+    const tokensIdle: ExprToken[] = [
+      { text: castOp, role: "operator" },
+      { text: srcText, role: "operand", value: srcText, state: "active" },
+    ];
+    const tokensDone: ExprToken[] = [
+      { text: castOp, role: "operator" },
+      { text: srcText, role: "operand", value: srcText, state: "done" },
+    ];
+
+    r.push(
+      "start",
+      `Objectif : convertir ${srcText} de ${srcType} en ${dstType} à l'aide du casting ${castOp}.`,
+      { vars: [src, dst], change: null, expr: null },
+    );
+
+    r.push("init-x", `Initialisation : x ← ${srcText}, de type ${srcType}.`, {
+      vars: [srcFilled, dst],
+      change: { name: "x", from: "∅", to: srcText },
+      expr: null,
+    });
+    r.bump("assignments");
+
+    r.push("cast", castExplain, {
+      vars: [srcFilled, dst],
+      change: null,
+      expr: {
+        tokens: tokensIdle,
+        sub: `${srcText} → ${dstText}`,
+        note: castNote,
+      },
+    });
+    r.bump("reads");
+
+    r.push("assign", `Affectation : y reçoit ${dstText}. x n'a pas été modifié.`, {
+      vars: [srcFilled, dstFilled],
+      change: { name: "y", from: "∅", to: dstText },
+      expr: { tokens: tokensDone, sub: `y ← ${dstText}`, note: null },
+    });
+    r.bump("assignments");
+
+    r.print(`y = ${dstText}`);
+
+    r.push(
+      "end",
+      `Fin : x vaut toujours ${srcText} (type ${srcType}) et y vaut ${dstText} (type ${dstType}). Le casting a créé une nouvelle valeur sans changer l'original.`,
+      { vars: [srcFilled, dstFilled], change: null, expr: { tokens: [] } },
+    );
+
+    return r.frames;
+  },
+  code(input) {
+    const { sens, value } = input;
+    const toInt = sens === "reel-vers-entier";
+    const srcType = toInt ? "réel" : "entier";
+    const castOp = toInt ? "(int)" : "(double)";
+    const srcC = toInt ? "double" : "int";
+    const dstC = toInt ? "int" : "double";
+    const reelText = (n: number): string =>
+      Number.isInteger(n) ? `${n}.0` : fmt(n);
+    const srcText = toInt ? reelText(value) : fmt(value);
+    const result = toInt ? Math.trunc(value) : value;
+    const dstText = toInt ? fmt(result) : reelText(result);
+    const note = `${srcText} → ${dstText}`;
+
+    const castLine = toInt
+      ? `y = int(x)      # ${note}`
+      : `y = float(x)    # ${note}`;
+    const jsCast = toInt
+      ? `let y = Math.trunc(x);   // ${note}`
+      : `let y = x;               // ${note} : JS ne distingue pas entier et réel`;
+
+    return {
+      Pseudocode: [
+        L("Début", "start"),
+        L(`x ← ${srcText}        # ${srcType}`, "init-x"),
+        L(`y ← ${castOp} x    # ${note}`, "cast", "assign"),
+        L("ecrire(y)", "read"),
+        L("Fin", "end"),
+      ],
+      C: [
+        L("#include <stdio.h>"),
+        L(""),
+        L("int main(void) {"),
+        L(`    ${srcC} x = ${srcText};   // ${srcType}`, "init-x"),
+        L(`    ${dstC} y = ${castOp} x;   // ${note}`, "cast", "assign"),
+        L(toInt ? '    printf("%d\\n", y);' : '    printf("%.1f\\n", y);', "read"),
+        L("    return 0;"),
+        L("}"),
+        L(""),
+      ],
+      Python: [
+        L(`x = ${srcText}      # ${srcType}`, "init-x"),
+        L(castLine, "cast", "assign"),
+        L("print(y)", "read"),
+      ],
+      Java: javaMain([
+        L(`${srcC} x = ${srcText};   // ${srcType}`, "init-x"),
+        L(`${dstC} y = ${castOp} x;   // ${note}`, "cast", "assign"),
+        L("System.out.println(y);", "read"),
+      ]),
+      TypeScript: [
+        L(`let x: number = ${srcText};   // ${srcType}`, "init-x"),
+        L(
+          toInt
+            ? `let y: number = Math.trunc(x);   // ${note}`
+            : `let y: number = x;               // ${note}`,
+          "cast",
+          "assign",
+        ),
+        L("console.log(y);", "read"),
+      ],
+      JavaScript: [
+        L(`let x = ${srcText};   // ${srcType}`, "init-x"),
+        L(jsCast, "cast", "assign"),
+        L("console.log(y);", "read"),
+      ],
+    };
+  },
+  counters: ["assignments", "reads"],
+  inputHint: "valeur à convertir",
+};
+
+/* ------------------------------------------------------------------ */
+/* 6. Évaluer une expression                                           */
 /* ------------------------------------------------------------------ */
 
 interface ExpressionInput {
@@ -611,7 +1116,7 @@ interface ExpressionInput {
 
 export const evaluerUneExpression: Scenario<ExpressionInput> = {
   id: "evaluer-une-expression",
-  lesson: 4,
+  lesson: 6,
   title: "Évaluer une expression",
   category: "variables",
   objective:

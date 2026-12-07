@@ -21,7 +21,7 @@ const matrixField = {
 
 export const parcourirUneMatrice: Scenario<MatriceInput> = {
   id: "parcourir-une-matrice",
-  lesson: 30,
+  lesson: 32,
   title: "Parcourir une matrice",
   category: "matrices",
   objective:

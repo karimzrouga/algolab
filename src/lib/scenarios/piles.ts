@@ -77,7 +77,7 @@ const snapQueue = (st: QueueState): FrameContent<QueueFrame> => ({
 
 export const empilerEtDepiler: Scenario<{ valeurs: number[] }> = {
   id: "empiler-et-depiler",
-  lesson: 47,
+  lesson: 49,
   title: "Empiler et dépiler une pile",
   category: "piles",
   objective:
@@ -276,7 +276,7 @@ export const empilerEtDepiler: Scenario<{ valeurs: number[] }> = {
 
 export const enfilerEtDefiler: Scenario<{ valeurs: number[] }> = {
   id: "enfiler-et-defiler",
-  lesson: 48,
+  lesson: 50,
   title: "Enfiler et défiler une file",
   category: "piles",
   objective:
@@ -476,7 +476,7 @@ export const enfilerEtDefiler: Scenario<{ valeurs: number[] }> = {
 
 export const inverserAvecUnePile: Scenario<{ texte: string }> = {
   id: "inverser-une-chaine-avec-une-pile",
-  lesson: 49,
+  lesson: 51,
   title: "Inverser une chaîne avec une pile",
   category: "piles",
   objective:

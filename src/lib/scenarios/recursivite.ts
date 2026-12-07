@@ -55,7 +55,7 @@ const factoriel = (k: number): number => {
 };
 
 /* ------------------------------------------------------------------ */
-/* 17. Comprendre l'appel récursif                                      */
+/* 19. Comprendre l'appel récursif                                      */
 /* ------------------------------------------------------------------ */
 
 interface FactorielInput {
@@ -64,7 +64,7 @@ interface FactorielInput {
 
 export const appelRecursif: Scenario<FactorielInput> = {
   id: "appel-recursif",
-  lesson: 17,
+  lesson: 19,
   title: "Comprendre l'appel récursif",
   category: "recursivite",
   objective:
@@ -233,7 +233,7 @@ export const appelRecursif: Scenario<FactorielInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 18. Dérouler la pile d'appels                                       */
+/* 20. Dérouler la pile d'appels                                       */
 /* ------------------------------------------------------------------ */
 
 interface SommeInput {
@@ -242,7 +242,7 @@ interface SommeInput {
 
 export const pileAppels: Scenario<SommeInput> = {
   id: "pile-appels",
-  lesson: 18,
+  lesson: 20,
   title: "Dérouler la pile d'appels",
   category: "recursivite",
   objective:
@@ -411,7 +411,7 @@ export const pileAppels: Scenario<SommeInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 19. Poser un cas de base                                            */
+/* 21. Poser un cas de base                                            */
 /* ------------------------------------------------------------------ */
 
 interface CasBaseInput {
@@ -420,7 +420,7 @@ interface CasBaseInput {
 
 export const casDeBase: Scenario<CasBaseInput> = {
   id: "cas-de-base",
-  lesson: 19,
+  lesson: 21,
   title: "Poser un cas de base",
   category: "recursivite",
   objective:

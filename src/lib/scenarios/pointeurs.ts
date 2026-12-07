@@ -51,7 +51,7 @@ const parseField = (
 ) => parseNumber(raw[key] ?? "", { label, integers: true, min: -99, max: 99 });
 
 /* ------------------------------------------------------------------ */
-/* 20. Comprendre un pointeur                                          */
+/* 22. Comprendre un pointeur                                          */
 /* ------------------------------------------------------------------ */
 
 interface PointeurInput {
@@ -60,7 +60,7 @@ interface PointeurInput {
 
 export const comprendreUnPointeur: Scenario<PointeurInput> = {
   id: "comprendre-un-pointeur",
-  lesson: 20,
+  lesson: 22,
   title: "Comprendre un pointeur",
   category: "pointeurs",
   objective:
@@ -196,7 +196,7 @@ export const comprendreUnPointeur: Scenario<PointeurInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 21. Modifier une valeur via un pointeur                             */
+/* 23. Modifier une valeur via un pointeur                             */
 /* ------------------------------------------------------------------ */
 
 interface ModifierInput {
@@ -206,7 +206,7 @@ interface ModifierInput {
 
 export const modifierViaPointeur: Scenario<ModifierInput> = {
   id: "modifier-via-un-pointeur",
-  lesson: 21,
+  lesson: 23,
   title: "Modifier une valeur via un pointeur",
   category: "pointeurs",
   objective:
@@ -389,7 +389,7 @@ export const modifierViaPointeur: Scenario<ModifierInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 22. Échanger deux valeurs par pointeurs                             */
+/* 24. Échanger deux valeurs par pointeurs                             */
 /* ------------------------------------------------------------------ */
 
 interface EchangeInput {
@@ -399,7 +399,7 @@ interface EchangeInput {
 
 export const echangeParPointeur: Scenario<EchangeInput> = {
   id: "echange-par-pointeur",
-  lesson: 22,
+  lesson: 24,
   title: "Échanger deux valeurs par pointeurs",
   category: "pointeurs",
   objective:

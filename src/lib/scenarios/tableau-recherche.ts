@@ -38,7 +38,7 @@ const cibleField = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 28. Recherche séquentielle dans un tableau                          */
+/* 30. Recherche séquentielle dans un tableau                          */
 /* ------------------------------------------------------------------ */
 
 interface SeqTableauInput {
@@ -48,7 +48,7 @@ interface SeqTableauInput {
 
 export const rechercheSequentielleTableau: Scenario<SeqTableauInput> = {
   id: "recherche-sequentielle-tableau",
-  lesson: 28,
+  lesson: 30,
   title: "Recherche séquentielle dans un tableau",
   category: "tableaux",
   objective:
@@ -344,7 +344,7 @@ export const rechercheSequentielleTableau: Scenario<SeqTableauInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 29. Recherche dichotomique dans un tableau                          */
+/* 31. Recherche dichotomique dans un tableau                          */
 /* ------------------------------------------------------------------ */
 
 interface DichoTableauInput {
@@ -354,7 +354,7 @@ interface DichoTableauInput {
 
 export const rechercheDichotomiqueTableau: Scenario<DichoTableauInput> = {
   id: "recherche-dichotomique-tableau",
-  lesson: 29,
+  lesson: 31,
   title: "Recherche dichotomique dans un tableau",
   category: "tableaux",
   objective:

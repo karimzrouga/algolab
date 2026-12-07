@@ -2,9 +2,11 @@ import type { CategoryId, Scenario } from "./types";
 import { CATALOG } from "./catalog";
 import {
   affecterUneValeur,
+  casterUneValeur,
   comprendreUneVariable,
   evaluerUneExpression,
   initialiserUneVariable,
+  permuterDesVariables,
 } from "./variables";
 import {
   structureElseIf,
@@ -95,6 +97,8 @@ export const SCENARIOS: AnyScenario[] = [
   comprendreUneVariable,
   initialiserUneVariable,
   affecterUneValeur,
+  permuterDesVariables,
+  casterUneValeur,
   evaluerUneExpression,
   structureIf,
   structureIfElse,

@@ -115,7 +115,7 @@ const rowLine = (values: number[][]): string =>
   values.map((row) => `[${row.join(", ")}]`).join(" ");
 
 /* ------------------------------------------------------------------ */
-/* 31. Trier chaque ligne d'une matrice                                */
+/* 33. Trier chaque ligne d'une matrice                                */
 /* ------------------------------------------------------------------ */
 
 interface TriMatriceInput extends MatriceBase {
@@ -124,7 +124,7 @@ interface TriMatriceInput extends MatriceBase {
 
 export const trierLesLignes: Scenario<TriMatriceInput> = {
   id: "trier-les-lignes-dune-matrice",
-  lesson: 31,
+  lesson: 33,
   title: "Trier chaque ligne d'une matrice",
   category: "matrices",
   objective:
@@ -374,7 +374,7 @@ export const trierLesLignes: Scenario<TriMatriceInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 32. Insérer une valeur dans une matrice                             */
+/* 34. Insérer une valeur dans une matrice                             */
 /* ------------------------------------------------------------------ */
 
 interface InsererMatriceInput extends MatriceBase {
@@ -384,7 +384,7 @@ interface InsererMatriceInput extends MatriceBase {
 
 export const insererDansUneMatrice: Scenario<InsererMatriceInput> = {
   id: "inserer-dans-une-matrice",
-  lesson: 32,
+  lesson: 34,
   title: "Insérer une valeur dans une matrice",
   category: "matrices",
   objective:
@@ -615,7 +615,7 @@ export const insererDansUneMatrice: Scenario<InsererMatriceInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 33. Supprimer une valeur d'une matrice                              */
+/* 35. Supprimer une valeur d'une matrice                              */
 /* ------------------------------------------------------------------ */
 
 interface SupprimerMatriceInput extends MatriceBase {
@@ -624,7 +624,7 @@ interface SupprimerMatriceInput extends MatriceBase {
 
 export const supprimerDansUneMatrice: Scenario<SupprimerMatriceInput> = {
   id: "supprimer-dans-une-matrice",
-  lesson: 33,
+  lesson: 35,
   title: "Supprimer une valeur d'une matrice",
   category: "matrices",
   objective:

@@ -49,7 +49,7 @@ const fieldN = (label: string, placeholder: string, help: string) => ({
 });
 
 /* ------------------------------------------------------------------ */
-/* 8. Répéter avec une boucle pour                                     */
+/* 10. Répéter avec une boucle pour                                     */
 /* ------------------------------------------------------------------ */
 
 interface PourInput {
@@ -58,7 +58,7 @@ interface PourInput {
 
 export const bouclePour: Scenario<PourInput> = {
   id: "boucle-pour",
-  lesson: 8,
+  lesson: 10,
   title: "Répéter avec une boucle pour",
   category: "boucles",
   objective:
@@ -240,7 +240,7 @@ export const bouclePour: Scenario<PourInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 9. Répéter avec une boucle tant que                                 */
+/* 11. Répéter avec une boucle tant que                                 */
 /* ------------------------------------------------------------------ */
 
 interface TantQueInput {
@@ -249,7 +249,7 @@ interface TantQueInput {
 
 export const boucleTantQue: Scenario<TantQueInput> = {
   id: "boucle-tant-que",
-  lesson: 9,
+  lesson: 11,
   title: "Répéter avec une boucle tant que",
   category: "boucles",
   objective:
@@ -476,7 +476,7 @@ export const boucleTantQue: Scenario<TantQueInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 10. Répéter avec faire...tant que                                   */
+/* 12. Répéter avec faire...tant que                                   */
 /* ------------------------------------------------------------------ */
 
 interface FaireTantQueInput {
@@ -485,7 +485,7 @@ interface FaireTantQueInput {
 
 export const boucleFaireTantQue: Scenario<FaireTantQueInput> = {
   id: "boucle-faire-tant-que",
-  lesson: 10,
+  lesson: 12,
   title: "Répéter avec faire...tant que",
   category: "boucles",
   objective:

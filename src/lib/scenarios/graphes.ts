@@ -266,7 +266,7 @@ const aretesPoidsField = {
 
 export const representerUnGraphe: Scenario<GraphInput> = {
   id: "representer-un-graphe",
-  lesson: 58,
+  lesson: 60,
   title: "Représenter un graphe",
   category: "graphes",
   objective:
@@ -504,7 +504,7 @@ export const representerUnGraphe: Scenario<GraphInput> = {
 
 export const parcourirEnLargeur: Scenario<GraphInput> = {
   id: "parcourir-en-largeur",
-  lesson: 59,
+  lesson: 61,
   title: "Parcourir un graphe en largeur",
   category: "graphes",
   objective:
@@ -773,7 +773,7 @@ export const parcourirEnLargeur: Scenario<GraphInput> = {
 
 export const parcourirEnProfondeur: Scenario<GraphInput> = {
   id: "parcourir-en-profondeur",
-  lesson: 60,
+  lesson: 62,
   title: "Parcourir un graphe en profondeur",
   category: "graphes",
   objective:
@@ -1028,7 +1028,7 @@ export const parcourirEnProfondeur: Scenario<GraphInput> = {
 
 export const plusCourtChemin: Scenario<GraphInput> = {
   id: "plus-court-chemin",
-  lesson: 61,
+  lesson: 63,
   title: "Trouver le plus court chemin",
   category: "graphes",
   objective:

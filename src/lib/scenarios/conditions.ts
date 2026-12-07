@@ -99,7 +99,7 @@ const fieldB = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 5. Tester une condition avec si                                     */
+/* 7. Tester une condition avec si                                     */
 /* ------------------------------------------------------------------ */
 
 interface IfInput {
@@ -110,7 +110,7 @@ interface IfInput {
 
 export const structureIf: Scenario<IfInput> = {
   id: "structure-if",
-  lesson: 5,
+  lesson: 7,
   title: "Tester une condition avec si",
   category: "conditions",
   objective:
@@ -316,7 +316,7 @@ export const structureIf: Scenario<IfInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 6. Choisir entre si et sinon                                        */
+/* 8. Choisir entre si et sinon                                        */
 /* ------------------------------------------------------------------ */
 
 interface IfElseInput {
@@ -326,7 +326,7 @@ interface IfElseInput {
 
 export const structureIfElse: Scenario<IfElseInput> = {
   id: "structure-if-else",
-  lesson: 6,
+  lesson: 8,
   title: "Choisir entre si et sinon",
   category: "conditions",
   objective:
@@ -517,7 +517,7 @@ export const structureIfElse: Scenario<IfElseInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 7. Enchaîner les conditions avec else if                            */
+/* 9. Enchaîner les conditions avec else if                            */
 /* ------------------------------------------------------------------ */
 
 interface ElseIfInput {
@@ -526,7 +526,7 @@ interface ElseIfInput {
 
 export const structureElseIf: Scenario<ElseIfInput> = {
   id: "structure-else-if",
-  lesson: 7,
+  lesson: 9,
   title: "Enchaîner les conditions avec else if",
   category: "conditions",
   objective:

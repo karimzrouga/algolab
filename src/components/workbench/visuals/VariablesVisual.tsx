@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import type { VariablesFrame } from "@/lib/simulation/types";
+import { varValueText, type VariablesFrame } from "@/lib/simulation/types";
 import { useAnim } from "@/lib/useAnim";
 
 export function VariablesVisual({ frame }: { frame: VariablesFrame }) {
@@ -27,13 +27,13 @@ export function VariablesVisual({ frame }: { frame: VariablesFrame }) {
               <div className="mt-2 flex h-12 items-center justify-center">
                 {v.initialized ? (
                   <motion.span
-                    key={String(v.value)}
+                    key={varValueText(v)}
                     initial={anim ? { opacity: 0, y: -10 } : false}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.28 }}
                     className="font-title text-4xl font-bold text-navy"
                   >
-                    {v.value}
+                    {varValueText(v)}
                   </motion.span>
                 ) : (
                   <span className="font-title text-4xl font-bold text-muted/70">

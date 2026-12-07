@@ -5,7 +5,7 @@ import { CATALOG } from "./catalog";
  * Chargement à la demande des simulations.
  *
  * Chaque leçon n'embarque que le module de sa propre catégorie dans le
- * bundle du navigateur, au lieu des 70 simulations d'un seul bloc. La
+ * bundle du navigateur, au lieu des 71 simulations d'un seul bloc. La
  * table reste légère : elle ne contient que des fonctions renvoyant un
  * `import()`, qui devient un fichier distinct au build.
  *
@@ -102,6 +102,8 @@ const LOADERS: Record<string, () => Promise<AnyScenario>> = {
     import("./matrice-recherche").then((m) => m.rechercheDichotomiqueMatrice),
   "manipuler-une-chaine": () =>
     import("./chaines").then((m) => m.manipulerUneChaine),
+  "concatener-deux-chaines": () =>
+    import("./chaines").then((m) => m.concatenerDeuxChaines),
   "declarer-un-enregistrement": () =>
     import("./enregistrements").then((m) => m.declarerUnEnregistrement),
   "lire-modifier-un-champ": () =>

@@ -62,7 +62,7 @@ import {
   rechercheDichotomiqueMatrice,
   rechercheSequentielleMatrice,
 } from "./matrice-recherche";
-import { manipulerUneChaine } from "./chaines";
+import { concatenerDeuxChaines, manipulerUneChaine } from "./chaines";
 import {
   declarerUnEnregistrement,
   lireModifierUnChamp,
@@ -145,6 +145,7 @@ export const SCENARIOS: AnyScenario[] = [
   rechercheSequentielleMatrice,
   rechercheDichotomiqueMatrice,
   manipulerUneChaine,
+  concatenerDeuxChaines,
   declarerUnEnregistrement,
   lireModifierUnChamp,
   tableauDenregistrements,

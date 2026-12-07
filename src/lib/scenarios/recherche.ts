@@ -38,7 +38,7 @@ const cibleField = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 62. Recherche séquentielle                                          */
+/* 63. Recherche séquentielle                                          */
 /* ------------------------------------------------------------------ */
 
 interface SeqInput {
@@ -48,7 +48,7 @@ interface SeqInput {
 
 export const rechercheSequentielle: Scenario<SeqInput> = {
   id: "recherche-sequentielle",
-  lesson: 62,
+  lesson: 63,
   title: "Recherche séquentielle",
   category: "recherche",
   objective:
@@ -344,7 +344,7 @@ export const rechercheSequentielle: Scenario<SeqInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 63. Recherche dichotomique                                          */
+/* 64. Recherche dichotomique                                          */
 /* ------------------------------------------------------------------ */
 
 interface DichoInput {
@@ -354,7 +354,7 @@ interface DichoInput {
 
 export const rechercheDichotomique: Scenario<DichoInput> = {
   id: "recherche-dichotomique",
-  lesson: 63,
+  lesson: 64,
   title: "Utiliser la recherche dichotomique",
   category: "recherche",
   objective:

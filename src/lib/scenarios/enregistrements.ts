@@ -58,7 +58,7 @@ const forbiddenError = (label: string): { ok: false; errors: string[] } => ({
 });
 
 /* ------------------------------------------------------------------ */
-/* 46. Déclarer un enregistrement                                      */
+/* 47. Déclarer un enregistrement                                      */
 /* ------------------------------------------------------------------ */
 
 interface DeclarerInput {
@@ -69,7 +69,7 @@ interface DeclarerInput {
 
 export const declarerUnEnregistrement: Scenario<DeclarerInput> = {
   id: "declarer-un-enregistrement",
-  lesson: 46,
+  lesson: 47,
   title: "Déclarer un enregistrement",
   category: "enregistrements",
   objective:
@@ -298,7 +298,7 @@ export const declarerUnEnregistrement: Scenario<DeclarerInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 47. Lire et modifier un champ                                       */
+/* 48. Lire et modifier un champ                                       */
 /* ------------------------------------------------------------------ */
 
 interface ModifierInput {
@@ -310,7 +310,7 @@ interface ModifierInput {
 
 export const lireModifierUnChamp: Scenario<ModifierInput> = {
   id: "lire-modifier-un-champ",
-  lesson: 47,
+  lesson: 48,
   title: "Lire et modifier un champ",
   category: "enregistrements",
   objective:
@@ -567,7 +567,7 @@ export const lireModifierUnChamp: Scenario<ModifierInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 48. Parcourir un tableau d'enregistrements                          */
+/* 49. Parcourir un tableau d'enregistrements                          */
 /* ------------------------------------------------------------------ */
 
 interface TableauInput {
@@ -577,7 +577,7 @@ interface TableauInput {
 
 export const tableauDenregistrements: Scenario<TableauInput> = {
   id: "tableau-denregistrements",
-  lesson: 48,
+  lesson: 49,
   title: "Parcourir un tableau d'enregistrements",
   category: "enregistrements",
   objective:

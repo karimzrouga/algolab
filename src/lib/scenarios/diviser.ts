@@ -85,7 +85,7 @@ const range = (lo: number, hi: number, mid: number | null) => ({
 const sortedIdx = (n: number) => Array.from({ length: n }, (_, k) => k);
 
 /* ------------------------------------------------------------------ */
-/* 68. Tri fusion                                                      */
+/* 69. Tri fusion                                                      */
 /* ------------------------------------------------------------------ */
 
 interface MergeInput {
@@ -94,7 +94,7 @@ interface MergeInput {
 
 export const triFusion: Scenario<MergeInput> = {
   id: "tri-fusion",
-  lesson: 68,
+  lesson: 69,
   title: "Trier avec le tri fusion",
   category: "diviser",
   objective:
@@ -395,7 +395,7 @@ export const triFusion: Scenario<MergeInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 69. Tri rapide                                                      */
+/* 70. Tri rapide                                                      */
 /* ------------------------------------------------------------------ */
 
 interface QuickInput {
@@ -404,7 +404,7 @@ interface QuickInput {
 
 export const triRapide: Scenario<QuickInput> = {
   id: "tri-rapide",
-  lesson: 69,
+  lesson: 70,
   title: "Trier avec le tri rapide",
   category: "diviser",
   objective:
@@ -690,7 +690,7 @@ export const triRapide: Scenario<QuickInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 70. Exponentiation rapide                                           */
+/* 71. Exponentiation rapide                                           */
 /* ------------------------------------------------------------------ */
 
 interface PuissanceInput {
@@ -716,7 +716,7 @@ const exposantField = {
 
 export const exponentiationRapide: Scenario<PuissanceInput> = {
   id: "exponentiation-rapide",
-  lesson: 70,
+  lesson: 71,
   title: "Calculer une puissance rapidement",
   category: "diviser",
   objective:

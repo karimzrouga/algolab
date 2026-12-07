@@ -91,7 +91,7 @@ const parseValeurs = (raw: string, minCount = 2) =>
   });
 
 /* ------------------------------------------------------------------ */
-/* 49. Parcourir une liste chaînée                                     */
+/* 50. Parcourir une liste chaînée                                     */
 /* ------------------------------------------------------------------ */
 
 interface ParcourirInput {
@@ -101,7 +101,7 @@ interface ParcourirInput {
 
 export const parcourirUneListe: Scenario<ParcourirInput> = {
   id: "parcourir-une-liste-chainee",
-  lesson: 49,
+  lesson: 50,
   title: "Parcourir une liste chaînée",
   category: "listes",
   objective:
@@ -382,7 +382,7 @@ export const parcourirUneListe: Scenario<ParcourirInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 50. Insérer dans une liste chaînée                                  */
+/* 51. Insérer dans une liste chaînée                                  */
 /* ------------------------------------------------------------------ */
 
 interface InsererInput {
@@ -393,7 +393,7 @@ interface InsererInput {
 
 export const insererUneListe: Scenario<InsererInput> = {
   id: "inserer-dans-une-liste-chainee",
-  lesson: 50,
+  lesson: 51,
   title: "Insérer dans une liste chaînée",
   category: "listes",
   objective:
@@ -772,7 +772,7 @@ export const insererUneListe: Scenario<InsererInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 51. Parcourir une liste doublement chaînée                          */
+/* 52. Parcourir une liste doublement chaînée                          */
 /* ------------------------------------------------------------------ */
 
 interface DoubleInput {
@@ -781,7 +781,7 @@ interface DoubleInput {
 
 export const parcourirUneListeDouble: Scenario<DoubleInput> = {
   id: "parcourir-une-liste-doublement-chainee",
-  lesson: 51,
+  lesson: 52,
   title: "Parcourir une liste doublement chaînée",
   category: "listes",
   objective:
@@ -1070,7 +1070,7 @@ export const parcourirUneListeDouble: Scenario<DoubleInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 52. Supprimer dans une liste doublement chaînée                     */
+/* 53. Supprimer dans une liste doublement chaînée                     */
 /* ------------------------------------------------------------------ */
 
 interface SupprimerInput {
@@ -1080,7 +1080,7 @@ interface SupprimerInput {
 
 export const supprimerUneListeDouble: Scenario<SupprimerInput> = {
   id: "supprimer-dans-une-liste-doublement-chainee",
-  lesson: 52,
+  lesson: 53,
   title: "Supprimer dans une liste doublement chaînée",
   category: "listes",
   objective:

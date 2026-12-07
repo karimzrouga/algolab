@@ -376,3 +376,278 @@ export const manipulerUneChaine: Scenario<ChaineInput> = {
   counters: ["iterations", "comparisons", "reads", "assignments"],
   inputHint: "chaîne et caractère",
   };
+
+/* ------------------------------------------------------------------ */
+/* 46. Concaténer deux chaînes                                         */
+/* ------------------------------------------------------------------ */
+
+interface ConcatInput {
+  chaine1: string;
+  chaine2: string;
+}
+
+/** Chaîne littérale échappée pour les langages et le pseudocode. */
+const q = (s: string): string =>
+  `"${s.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+
+export const concatenerDeuxChaines: Scenario<ConcatInput> = {
+  id: "concatener-deux-chaines",
+  lesson: 46,
+  title: "Concaténer deux chaînes",
+  category: "chaines",
+  objective:
+    "La concaténation réunit deux chaînes pour en former une nouvelle : on recopie les caractères de la première chaîne, puis on ajoute un à un ceux de la seconde. La longueur du résultat est la somme des deux longueurs.",
+  fields: [
+    {
+      key: "chaine1",
+      label: "Première chaîne",
+      kind: "text",
+      placeholder: "algo",
+      help: "1 à 12 caractères.",
+    },
+    {
+      key: "chaine2",
+      label: "Deuxième chaîne",
+      kind: "text",
+      placeholder: "lab",
+      help: "1 à 12 caractères.",
+    },
+  ],
+  defaults: { chaine1: "algo", chaine2: "lab" },
+  validate(raw) {
+    const c1 = parseText(raw.chaine1 ?? "", {
+      label: "la première chaîne",
+      min: 1,
+      max: 12,
+    });
+    if (!c1.ok) return c1;
+    const c2 = parseText(raw.chaine2 ?? "", {
+      label: "la deuxième chaîne",
+      min: 1,
+      max: 12,
+    });
+    if (!c2.ok) return c2;
+    return { ok: true, value: { chaine1: c1.value, chaine2: c2.value } };
+  },
+  generate(input) {
+    const r = recorder<StringFrame>("string");
+    const { chaine1, chaine2 } = input;
+    const chars1 = Array.from(chaine1);
+    const chars2 = Array.from(chaine2);
+    const n1 = chars1.length;
+    const n2 = chars2.length;
+    const resultat = chaine1 + chaine2;
+    const charsR = Array.from(resultat);
+    const n = charsR.length;
+
+    const base = (
+      chars: string[],
+      index: number | null,
+      visited: number[],
+      aux: { name: string; value: string | null }[],
+      results: { label: string; value: string }[] = [],
+      status: "run" | "done" = "run",
+    ): FrameContent<StringFrame> => ({
+      chars,
+      index,
+      visited,
+      aux,
+      results,
+      status,
+    });
+
+    /** indices déjà écrits dans le résultat (0 .. écrits-1) */
+    const written = (count: number): number[] =>
+      Array.from({ length: count }, (_, k) => k);
+
+    const ctx = [
+      { name: "chaine1", value: `« ${chaine1} »` },
+      { name: "chaine2", value: `« ${chaine2} »` },
+    ];
+    const done: { label: string; value: string }[] = [
+      { label: "resultat", value: resultat },
+    ];
+
+    r.bump("assignments");
+    r.push(
+      "assign1",
+      `chaine1 ← ${q(chaine1)} : première chaîne de ${n1} caractère(s).`,
+      base(chars1, null, [], [{ name: "chaine1", value: `« ${chaine1} »` }]),
+    );
+
+    r.bump("assignments");
+    r.push(
+      "assign2",
+      `chaine2 ← ${q(chaine2)} : deuxième chaîne de ${n2} caractère(s).`,
+      base(chars1, null, [], ctx),
+    );
+
+    r.bump("assignments");
+    r.push(
+      "init",
+      `resultat ← chaine1 : les ${n1} premiers caractères sont déjà en place. Le résultat final fera ${n1} + ${n2} = ${n} caractères.`,
+      base(chars1, null, written(n1), [
+        ...ctx,
+        { name: "longueur1", value: String(n1) },
+        { name: "longueur2", value: String(n2) },
+      ]),
+    );
+
+    r.push(
+      "loop",
+      `Début de la boucle : on ajoute les ${n2} caractères de chaine2, un par un (i ← 0).`,
+      base(chars1, null, written(n1), [...ctx, { name: "i", value: "0" }]),
+    );
+
+    for (let i = 0; i < n2; i++) {
+      const built = [...chars1, ...chars2.slice(0, i + 1)];
+      r.bump("iterations");
+      r.bump("assignments");
+      r.bump("reads");
+      r.push(
+        "copy",
+        `resultat[${n1 + i}] ← chaine2[${i}] : on ajoute « ${chars2[i]} » → « ${built.join("")} ».`,
+        base(
+          built,
+          n1 + i,
+          written(n1 + i),
+          [
+            ...ctx,
+            { name: "i", value: String(i) },
+            { name: "caractere", value: chars2[i] },
+          ],
+        ),
+      );
+    }
+
+    r.push(
+      "loop-end",
+      `i (${n2}) atteint la longueur de chaine2 : les ${n2} caractères ont été recopiés.`,
+      base(charsR, null, written(n), ctx),
+    );
+
+    r.bump("assignments");
+    r.push(
+      "length",
+      `longueur ← longueurDe(resultat) : ${n1} + ${n2} = ${n}.`,
+      base(
+        charsR,
+        null,
+        written(n),
+        [
+          { name: "longueur1", value: String(n1) },
+          { name: "longueur2", value: String(n2) },
+          { name: "longueur", value: String(n) },
+        ],
+        done,
+      ),
+    );
+
+    r.bump("reads");
+    r.print(`resultat = ${resultat}`);
+    r.push(
+      "print",
+      `On affiche le résultat : « ${resultat} ».`,
+      base(charsR, null, written(n), [{ name: "longueur", value: String(n) }], done),
+    );
+
+    r.push(
+      "end",
+      `Fin : « ${chaine1} » + « ${chaine2} » = « ${resultat} » (${n} caractères).`,
+      base(
+        charsR,
+        null,
+        written(n),
+        [{ name: "longueur", value: String(n) }],
+        done,
+        "done",
+      ),
+    );
+
+    return r.frames;
+  },
+  code(input) {
+    const { chaine1, chaine2 } = input;
+    const n1 = Array.from(chaine1).length;
+    const n2 = Array.from(chaine2).length;
+    const n = n1 + n2;
+    const note = `${n1} + ${n2} = ${n}`;
+    const copy = "copie un caractère";
+
+    return {
+      Pseudocode: [
+        L("Début", "start"),
+        L(`chaine1 ← ${q(chaine1)}`, "assign1"),
+        L(`chaine2 ← ${q(chaine2)}`, "assign2"),
+        L("resultat ← chaine1", "init"),
+        L("pour i de 0 à longueurDe(chaine2)-1 faire", "loop"),
+        L(`  resultat ← resultat + chaine2[i]   # ${copy}`, "copy"),
+        L("fin pour", "loop-end"),
+        L(`longueur ← longueurDe(resultat)   # ${note}`, "length"),
+        L("ecrire(resultat)", "print", "end"),
+        L("Fin", "end"),
+      ],
+      C: [
+        L("#include <stdio.h>"),
+        L("#include <string.h>"),
+        L(""),
+        L("int main(void) {"),
+        L(`    char chaine1[] = ${q(chaine1)};`, "assign1"),
+        L(`    char chaine2[] = ${q(chaine2)};`, "assign2"),
+        L("    char resultat[40];"),
+        L("    strcpy(resultat, chaine1);", "init"),
+        L("    int n = (int) strlen(chaine1);"),
+        L("    for (int i = 0; i < (int) strlen(chaine2); i++) {", "loop"),
+        L(`        resultat[n + i] = chaine2[i];   // ${copy}`, "copy"),
+        L("    }", "loop-end"),
+        L("    resultat[n + (int) strlen(chaine2)] = '\\0';"),
+        L(`    int longueur = (int) strlen(resultat);   // ${note}`, "length"),
+        L('    printf("%s\\n", resultat);', "print"),
+        L("    return 0;", "end"),
+        L("}"),
+        L(""),
+      ],
+      Python: [
+        L(`chaine1 = ${q(chaine1)}`, "assign1"),
+        L(`chaine2 = ${q(chaine2)}`, "assign2"),
+        L("resultat = chaine1", "init"),
+        L("for i in range(len(chaine2)):      # parcours de la deuxième chaîne", "loop"),
+        L(`    resultat = resultat + chaine2[i]   # ${copy}`, "copy"),
+        L(`longueur = len(resultat)            # ${note}`, "length"),
+        L("print(resultat)", "print", "end"),
+      ],
+      Java: javaMain([
+        L(`String chaine1 = ${q(chaine1)};`, "assign1"),
+        L(`String chaine2 = ${q(chaine2)};`, "assign2"),
+        L("String resultat = chaine1;", "init"),
+        L("for (int i = 0; i < chaine2.length(); i++) {", "loop"),
+        L(`    resultat = resultat + chaine2.charAt(i);   // ${copy}`, "copy"),
+        L("}", "loop-end"),
+        L(`int longueur = resultat.length();   // ${note}`, "length"),
+        L("System.out.println(resultat);", "print", "end"),
+      ]),
+      TypeScript: [
+        L(`const chaine1: string = ${q(chaine1)};`, "assign1"),
+        L(`const chaine2: string = ${q(chaine2)};`, "assign2"),
+        L("let resultat: string = chaine1;", "init"),
+        L("for (let i: number = 0; i < chaine2.length; i++) {", "loop"),
+        L(`  resultat = resultat + chaine2[i];   // ${copy}`, "copy"),
+        L("}", "loop-end"),
+        L(`const longueur: number = resultat.length;   // ${note}`, "length"),
+        L("console.log(resultat);", "print", "end"),
+      ],
+      JavaScript: [
+        L(`const chaine1 = ${q(chaine1)};`, "assign1"),
+        L(`const chaine2 = ${q(chaine2)};`, "assign2"),
+        L("let resultat = chaine1;", "init"),
+        L("for (let i = 0; i < chaine2.length; i++) {", "loop"),
+        L(`  resultat = resultat + chaine2[i];   // ${copy}`, "copy"),
+        L("}", "loop-end"),
+        L(`const longueur = resultat.length;   // ${note}`, "length"),
+        L("console.log(resultat);", "print", "end"),
+      ],
+    };
+  },
+  counters: ["iterations", "assignments", "reads"],
+  inputHint: "deux chaînes",
+};

@@ -169,6 +169,16 @@ export function IconCondition(props: IconProps) {
   );
 }
 
+/** Expression logique : une table de vérité (entrées → résultat). */
+export function IconLogic(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+      <path d="M3.5 9.5h17M3.5 14.5h17M12 4.5v15" />
+    </svg>
+  );
+}
+
 /** Boucle : deux flèches qui forment un cycle (répéter). */
 export function IconLoop(props: IconProps) {
   return (

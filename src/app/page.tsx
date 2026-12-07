@@ -13,47 +13,7 @@ import {
   openGraph,
   twitterCard,
 } from "@/lib/site";
-import {
-  IconArray,
-  IconCondition,
-  IconDivide,
-  IconFunction,
-  IconGraph,
-  IconList,
-  IconLoop,
-  IconMatrix,
-  IconPointer,
-  IconProcedure,
-  IconRecord,
-  IconRecursion,
-  IconSearch,
-  IconSort,
-  IconStack,
-  IconText,
-  IconTree,
-  IconVariable,
-} from "@/components/layout/icons";
-
-const CATEGORY_ICONS = {
-  variables: IconVariable,
-  conditions: IconCondition,
-  boucles: IconLoop,
-  procedures: IconProcedure,
-  fonctions: IconFunction,
-  recursivite: IconRecursion,
-  pointeurs: IconPointer,
-  tableaux: IconArray,
-  matrices: IconMatrix,
-  chaines: IconText,
-  enregistrements: IconRecord,
-  listes: IconList,
-  piles: IconStack,
-  arbres: IconTree,
-  tri: IconSort,
-  recherche: IconSearch,
-  graphes: IconGraph,
-  diviser: IconDivide,
-} as const;
+import { CATEGORY_ICONS } from "@/components/layout/category-icons";
 
 const STEPS = [
   {

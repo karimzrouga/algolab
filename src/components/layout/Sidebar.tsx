@@ -12,50 +12,12 @@ import {
 import { useProgress } from "@/lib/simulation/progress";
 import {
   AlgoMark,
-  IconArray,
   IconBook,
-  IconCondition,
-  IconDivide,
-  IconFunction,
-  IconGraph,
   IconHome,
-  IconList,
-  IconLoop,
-  IconMatrix,
-  IconProcedure,
-  IconRecursion,
-  IconRecord,
   IconReference,
-  IconSearch,
   IconSettings,
-  IconSort,
-  IconStack,
-  IconText,
-  IconTree,
-  IconVariable,
-  IconPointer,
 } from "./icons";
-
-const CATEGORY_ICONS: Record<CategoryId, typeof IconHome> = {
-  variables: IconVariable,
-  conditions: IconCondition,
-  boucles: IconLoop,
-  procedures: IconProcedure,
-  fonctions: IconFunction,
-  recursivite: IconRecursion,
-  pointeurs: IconPointer,
-  tableaux: IconArray,
-  matrices: IconMatrix,
-  chaines: IconText,
-  enregistrements: IconRecord,
-  listes: IconList,
-  piles: IconStack,
-  arbres: IconTree,
-  tri: IconSort,
-  recherche: IconSearch,
-  graphes: IconGraph,
-  diviser: IconDivide,
-};
+import { CATEGORY_ICONS } from "./category-icons";
 
 export interface NavItem {
   href: string;

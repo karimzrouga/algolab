@@ -39,14 +39,14 @@ const parseArray = (raw: string) =>
   });
 
 /* ------------------------------------------------------------------ */
-/* 25. Parcourir un tableau                                             */
+/* 29. Parcourir un tableau                                             */
 /* ------------------------------------------------------------------ */
 
 type ParcourirInput = number[];
 
 export const parcourirUnTableau: Scenario<ParcourirInput> = {
   id: "parcourir-un-tableau",
-  lesson: 25,
+  lesson: 29,
   title: "Parcourir un tableau",
   category: "tableaux",
   objective:
@@ -214,12 +214,12 @@ export const parcourirUnTableau: Scenario<ParcourirInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 26. Calculer une somme                                               */
+/* 30. Calculer une somme                                               */
 /* ------------------------------------------------------------------ */
 
 export const calculerUneSomme: Scenario<ParcourirInput> = {
   id: "calculer-une-somme",
-  lesson: 26,
+  lesson: 30,
   title: "Calculer une somme",
   category: "tableaux",
   objective:

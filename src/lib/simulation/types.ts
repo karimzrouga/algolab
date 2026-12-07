@@ -52,7 +52,8 @@ export interface FrameBase {
 export interface VarCard {
   name: string;
   type: string;
-  value: number | null;
+  /** nombre, booléen (expressions logiques) ou null tant que non initialisée */
+  value: number | boolean | null;
   initialized: boolean;
 }
 
@@ -60,10 +61,12 @@ export interface VarCard {
  * Texte affiché pour la valeur d'une variable.
  *
  * Un réel entier garde sa virgule (`5` s'affiche `5.0`) afin que la lecture
- * de la carte rappelle toujours le type de la variable.
+ * de la carte rappelle toujours le type de la variable ; un booléen s'affiche
+ * en toutes lettres (`VRAI` / `FAUX`).
  */
 export function varValueText(v: VarCard): string {
   if (v.value === null) return "∅";
+  if (typeof v.value === "boolean") return v.value ? "VRAI" : "FAUX";
   if (v.type === "réel" && Number.isInteger(v.value)) return `${v.value}.0`;
   return String(v.value);
 }

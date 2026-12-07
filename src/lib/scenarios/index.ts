@@ -14,6 +14,12 @@ import {
   structureIfElse,
 } from "./conditions";
 import {
+  etLogique,
+  expressionComposee,
+  negationLogique,
+  ouLogique,
+} from "./logique";
+import {
   boucleFaireTantQue,
   bouclePour,
   boucleTantQue,
@@ -103,6 +109,10 @@ export const SCENARIOS: AnyScenario[] = [
   structureIf,
   structureIfElse,
   structureElseIf,
+  etLogique,
+  ouLogique,
+  negationLogique,
+  expressionComposee,
   bouclePour,
   boucleTantQue,
   boucleFaireTantQue,

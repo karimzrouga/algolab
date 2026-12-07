@@ -80,7 +80,7 @@ const fmtNone = (x: number | null): string => (x === null ? "None" : String(x));
 
 export const parcourirUnArbre: Scenario<{ valeurs: number[] }> = {
   id: "parcourir-un-arbre-binaire",
-  lesson: 52,
+  lesson: 56,
   title: "Parcourir un arbre binaire",
   category: "arbres",
   objective:
@@ -369,7 +369,7 @@ export const chercherDansUnArbre: Scenario<{
   cible: number;
 }> = {
   id: "chercher-dans-un-arbre-binaire",
-  lesson: 53,
+  lesson: 57,
   title: "Rechercher dans un arbre binaire",
   category: "arbres",
   objective:
@@ -710,7 +710,7 @@ export const chercherDansUnArbre: Scenario<{
 
 export const insererDansUnArbre: Scenario<{ valeurs: number[] }> = {
   id: "inserer-dans-un-arbre-binaire",
-  lesson: 54,
+  lesson: 58,
   title: "Insérer dans un arbre binaire",
   category: "arbres",
   objective:

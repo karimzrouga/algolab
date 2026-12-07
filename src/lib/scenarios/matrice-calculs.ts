@@ -47,7 +47,7 @@ const pair = (name: string, value: string | number): { name: string; value: stri
 });
 
 /* ------------------------------------------------------------------ */
-/* 36. Additionner deux matrices                                       */
+/* 40. Additionner deux matrices                                       */
 /* ------------------------------------------------------------------ */
 
 interface SommeInput {
@@ -59,7 +59,7 @@ interface SommeInput {
 
 export const sommeDeuxMatrices: Scenario<SommeInput> = {
   id: "somme-deux-matrices",
-  lesson: 36,
+  lesson: 40,
   title: "Additionner deux matrices",
   category: "matrices",
   objective:
@@ -303,7 +303,7 @@ export const sommeDeuxMatrices: Scenario<SommeInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 37. Transposer une matrice                                          */
+/* 41. Transposer une matrice                                          */
 /* ------------------------------------------------------------------ */
 
 interface TransposeInput {
@@ -314,7 +314,7 @@ interface TransposeInput {
 
 export const transposeUneMatrice: Scenario<TransposeInput> = {
   id: "transpose-une-matrice",
-  lesson: 37,
+  lesson: 41,
   title: "Transposer une matrice",
   category: "matrices",
   objective:
@@ -514,7 +514,7 @@ export const transposeUneMatrice: Scenario<TransposeInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 38. Multiplier deux matrices                                        */
+/* 42. Multiplier deux matrices                                        */
 /* ------------------------------------------------------------------ */
 
 interface ProduitInput {
@@ -527,7 +527,7 @@ interface ProduitInput {
 
 export const produitDeuxMatrices: Scenario<ProduitInput> = {
   id: "produit-deux-matrices",
-  lesson: 38,
+  lesson: 42,
   title: "Multiplier deux matrices",
   category: "matrices",
   objective:

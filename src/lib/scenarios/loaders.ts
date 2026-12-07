@@ -5,7 +5,7 @@ import { CATALOG } from "./catalog";
  * Chargement à la demande des simulations.
  *
  * Chaque leçon n'embarque que le module de sa propre catégorie dans le
- * bundle du navigateur, au lieu des 66 simulations d'un seul bloc. La
+ * bundle du navigateur, au lieu des 70 simulations d'un seul bloc. La
  * table reste légère : elle ne contient que des fonctions renvoyant un
  * `import()`, qui devient un fichier distinct au build.
  *
@@ -30,6 +30,14 @@ const LOADERS: Record<string, () => Promise<AnyScenario>> = {
     import("./conditions").then((m) => m.structureIfElse),
   "structure-else-if": () =>
     import("./conditions").then((m) => m.structureElseIf),
+  "et-logique": () =>
+    import("./logique").then((m) => m.etLogique),
+  "ou-logique": () =>
+    import("./logique").then((m) => m.ouLogique),
+  "negation-logique": () =>
+    import("./logique").then((m) => m.negationLogique),
+  "expression-composee": () =>
+    import("./logique").then((m) => m.expressionComposee),
   "boucle-pour": () =>
     import("./boucles").then((m) => m.bouclePour),
   "boucle-tant-que": () =>

@@ -55,7 +55,7 @@ const fieldN = (label: string, placeholder: string, help: string) => ({
 });
 
 /* ------------------------------------------------------------------ */
-/* 13. Définir une procédure                                           */
+/* 17. Définir une procédure                                           */
 /* ------------------------------------------------------------------ */
 
 interface DefinitionProcInput {
@@ -64,7 +64,7 @@ interface DefinitionProcInput {
 
 export const definitionProcedure: Scenario<DefinitionProcInput> = {
   id: "definition-procedure",
-  lesson: 13,
+  lesson: 17,
   title: "Définir une procédure",
   category: "procedures",
   objective:
@@ -222,7 +222,7 @@ export const definitionProcedure: Scenario<DefinitionProcInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 14. Paramétrer une procédure                                        */
+/* 18. Paramétrer une procédure                                        */
 /* ------------------------------------------------------------------ */
 
 interface ParametresInput {
@@ -232,7 +232,7 @@ interface ParametresInput {
 
 export const procedureParametres: Scenario<ParametresInput> = {
   id: "procedure-parametres",
-  lesson: 14,
+  lesson: 18,
   title: "Paramétrer une procédure",
   category: "procedures",
   objective:
@@ -419,7 +419,7 @@ export const procedureParametres: Scenario<ParametresInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 15. Appeler une procédure plusieurs fois                            */
+/* 19. Appeler une procédure plusieurs fois                            */
 /* ------------------------------------------------------------------ */
 
 interface AppelProcInput {
@@ -428,7 +428,7 @@ interface AppelProcInput {
 
 export const appelProcedure: Scenario<AppelProcInput> = {
   id: "appel-procedure",
-  lesson: 15,
+  lesson: 19,
   title: "Appeler une procédure plusieurs fois",
   category: "procedures",
   objective:

@@ -15,6 +15,7 @@ export const L = (text: string, ...keys: string[]): CodeLine => ({
 export type CategoryId =
   | "variables"
   | "conditions"
+  | "logique"
   | "boucles"
   | "procedures"
   | "fonctions"
@@ -56,6 +57,14 @@ export const CATEGORIES: CategoryMeta[] = [
     tagline: "Décider entre les chemins",
     description:
       "Évaluer une condition puis exécuter le bon bloc : si, si...sinon et enchaînement else if.",
+  },
+  {
+    id: "logique",
+    label: "Expressions logiques",
+    href: "/lecons/et-logique",
+    tagline: "Combiner du vrai et du faux",
+    description:
+      "Évaluer les opérateurs ET, OU et la négation sur des valeurs booléennes, avec court-circuit, priorité d'évaluation et résultat affiché étape par étape.",
   },
   {
     id: "boucles",

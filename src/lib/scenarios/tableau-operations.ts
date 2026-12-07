@@ -41,7 +41,7 @@ const parseArray = (raw: string) =>
 const fmtList = (v: number[]) => `[${v.join(", ")}]`;
 
 /* ------------------------------------------------------------------ */
-/* 27. Insérer un élément dans un tableau                              */
+/* 31. Insérer un élément dans un tableau                              */
 /* ------------------------------------------------------------------ */
 
 interface InsererInput {
@@ -52,7 +52,7 @@ interface InsererInput {
 
 export const insererUnElement: Scenario<InsererInput> = {
   id: "inserer-dans-un-tableau",
-  lesson: 27,
+  lesson: 31,
   title: "Insérer un élément dans un tableau",
   category: "tableaux",
   objective:
@@ -254,7 +254,7 @@ export const insererUnElement: Scenario<InsererInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 28. Supprimer un élément d'un tableau                                */
+/* 32. Supprimer un élément d'un tableau                                */
 /* ------------------------------------------------------------------ */
 
 interface SupprimerInput {
@@ -264,7 +264,7 @@ interface SupprimerInput {
 
 export const supprimerUnElement: Scenario<SupprimerInput> = {
   id: "supprimer-dans-un-tableau",
-  lesson: 28,
+  lesson: 32,
   title: "Supprimer un élément d'un tableau",
   category: "tableaux",
   objective:

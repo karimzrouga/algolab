@@ -55,7 +55,7 @@ const fieldN = (label: string, placeholder: string, help: string) => ({
 });
 
 /* ------------------------------------------------------------------ */
-/* 16. Définir une fonction                                            */
+/* 20. Définir une fonction                                            */
 /* ------------------------------------------------------------------ */
 
 interface DefinitionFoncInput {
@@ -64,7 +64,7 @@ interface DefinitionFoncInput {
 
 export const definitionFonction: Scenario<DefinitionFoncInput> = {
   id: "definition-fonction",
-  lesson: 16,
+  lesson: 20,
   title: "Définir une fonction",
   category: "fonctions",
   objective:
@@ -254,7 +254,7 @@ export const definitionFonction: Scenario<DefinitionFoncInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 17. Appeler une fonction et utiliser son résultat                   */
+/* 21. Appeler une fonction et utiliser son résultat                   */
 /* ------------------------------------------------------------------ */
 
 interface AppelFoncInput {
@@ -263,7 +263,7 @@ interface AppelFoncInput {
 
 export const appelFonction: Scenario<AppelFoncInput> = {
   id: "appel-fonction",
-  lesson: 17,
+  lesson: 21,
   title: "Appeler une fonction et utiliser son résultat",
   category: "fonctions",
   objective:
@@ -435,7 +435,7 @@ export const appelFonction: Scenario<AppelFoncInput> = {
 };
 
 /* ------------------------------------------------------------------ */
-/* 18. Différencier procédure et fonction                              */
+/* 22. Différencier procédure et fonction                              */
 /* ------------------------------------------------------------------ */
 
 interface ComparaisonInput {
@@ -444,7 +444,7 @@ interface ComparaisonInput {
 
 export const procedureVsFonction: Scenario<ComparaisonInput> = {
   id: "procedure-vs-fonction",
-  lesson: 18,
+  lesson: 22,
   title: "Différencier procédure et fonction",
   category: "fonctions",
   objective:

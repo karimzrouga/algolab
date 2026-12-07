@@ -396,7 +396,7 @@ export const concatenerDeuxChaines: Scenario<ConcatInput> = {
   title: "Concaténer deux chaînes",
   category: "chaines",
   objective:
-    "La concaténation réunit deux chaînes pour en former une nouvelle : on recopie les caractères de la première chaîne, puis on ajoute un à un ceux de la seconde. La longueur du résultat est la somme des deux longueurs.",
+    "La concaténation réunit deux chaînes pour en former une seule : la seconde est ajoutée à la fin de la première en une seule opération, sans boucle. La longueur du résultat est la somme des deux longueurs.",
   fields: [
     {
       key: "chaine1",
@@ -460,10 +460,6 @@ export const concatenerDeuxChaines: Scenario<ConcatInput> = {
     const written = (count: number): number[] =>
       Array.from({ length: count }, (_, k) => k);
 
-    const ctx = [
-      { name: "chaine1", value: `« ${chaine1} »` },
-      { name: "chaine2", value: `« ${chaine2} »` },
-    ];
     const done: { label: string; value: string }[] = [
       { label: "resultat", value: resultat },
     ];
@@ -479,51 +475,23 @@ export const concatenerDeuxChaines: Scenario<ConcatInput> = {
     r.push(
       "assign2",
       `chaine2 ← ${q(chaine2)} : deuxième chaîne de ${n2} caractère(s).`,
-      base(chars1, null, [], ctx),
+      base(chars2, null, [], [{ name: "chaine2", value: `« ${chaine2} »` }]),
     );
 
     r.bump("assignments");
     r.push(
-      "init",
-      `resultat ← chaine1 : les ${n1} premiers caractères sont déjà en place. Le résultat final fera ${n1} + ${n2} = ${n} caractères.`,
-      base(chars1, null, written(n1), [
-        ...ctx,
-        { name: "longueur1", value: String(n1) },
-        { name: "longueur2", value: String(n2) },
-      ]),
-    );
-
-    r.push(
-      "loop",
-      `Début de la boucle : on ajoute les ${n2} caractères de chaine2, un par un (i ← 0).`,
-      base(chars1, null, written(n1), [...ctx, { name: "i", value: "0" }]),
-    );
-
-    for (let i = 0; i < n2; i++) {
-      const built = [...chars1, ...chars2.slice(0, i + 1)];
-      r.bump("iterations");
-      r.bump("assignments");
-      r.bump("reads");
-      r.push(
-        "copy",
-        `resultat[${n1 + i}] ← chaine2[${i}] : on ajoute « ${chars2[i]} » → « ${built.join("")} ».`,
-        base(
-          built,
-          n1 + i,
-          written(n1 + i),
-          [
-            ...ctx,
-            { name: "i", value: String(i) },
-            { name: "caractere", value: chars2[i] },
-          ],
-        ),
-      );
-    }
-
-    r.push(
-      "loop-end",
-      `i (${n2}) atteint la longueur de chaine2 : les ${n2} caractères ont été recopiés.`,
-      base(charsR, null, written(n), ctx),
+      "concat",
+      `resultat ← chaine1 + chaine2 : la seconde chaîne est ajoutée à la fin de la première, en une seule opération → « ${resultat} ».`,
+      base(
+        charsR,
+        null,
+        written(n),
+        [
+          { name: "longueur1", value: String(n1) },
+          { name: "longueur2", value: String(n2) },
+        ],
+        done,
+      ),
     );
 
     r.bump("assignments");
@@ -572,17 +540,13 @@ export const concatenerDeuxChaines: Scenario<ConcatInput> = {
     const n2 = Array.from(chaine2).length;
     const n = n1 + n2;
     const note = `${n1} + ${n2} = ${n}`;
-    const copy = "copie un caractère";
 
     return {
       Pseudocode: [
         L("Début", "start"),
         L(`chaine1 ← ${q(chaine1)}`, "assign1"),
         L(`chaine2 ← ${q(chaine2)}`, "assign2"),
-        L("resultat ← chaine1", "init"),
-        L("pour i de 0 à longueurDe(chaine2)-1 faire", "loop"),
-        L(`  resultat ← resultat + chaine2[i]   # ${copy}`, "copy"),
-        L("fin pour", "loop-end"),
+        L("resultat ← chaine1 + chaine2", "concat"),
         L(`longueur ← longueurDe(resultat)   # ${note}`, "length"),
         L("ecrire(resultat)", "print", "end"),
         L("Fin", "end"),
@@ -595,12 +559,7 @@ export const concatenerDeuxChaines: Scenario<ConcatInput> = {
         L(`    char chaine1[] = ${q(chaine1)};`, "assign1"),
         L(`    char chaine2[] = ${q(chaine2)};`, "assign2"),
         L("    char resultat[40];"),
-        L("    strcpy(resultat, chaine1);", "init"),
-        L("    int n = (int) strlen(chaine1);"),
-        L("    for (int i = 0; i < (int) strlen(chaine2); i++) {", "loop"),
-        L(`        resultat[n + i] = chaine2[i];   // ${copy}`, "copy"),
-        L("    }", "loop-end"),
-        L("    resultat[n + (int) strlen(chaine2)] = '\\0';"),
+        L('    sprintf(resultat, "%s%s", chaine1, chaine2);', "concat"),
         L(`    int longueur = (int) strlen(resultat);   // ${note}`, "length"),
         L('    printf("%s\\n", resultat);', "print"),
         L("    return 0;", "end"),
@@ -610,44 +569,33 @@ export const concatenerDeuxChaines: Scenario<ConcatInput> = {
       Python: [
         L(`chaine1 = ${q(chaine1)}`, "assign1"),
         L(`chaine2 = ${q(chaine2)}`, "assign2"),
-        L("resultat = chaine1", "init"),
-        L("for i in range(len(chaine2)):      # parcours de la deuxième chaîne", "loop"),
-        L(`    resultat = resultat + chaine2[i]   # ${copy}`, "copy"),
+        L("resultat = chaine1 + chaine2", "concat"),
         L(`longueur = len(resultat)            # ${note}`, "length"),
         L("print(resultat)", "print", "end"),
       ],
       Java: javaMain([
         L(`String chaine1 = ${q(chaine1)};`, "assign1"),
         L(`String chaine2 = ${q(chaine2)};`, "assign2"),
-        L("String resultat = chaine1;", "init"),
-        L("for (int i = 0; i < chaine2.length(); i++) {", "loop"),
-        L(`    resultat = resultat + chaine2.charAt(i);   // ${copy}`, "copy"),
-        L("}", "loop-end"),
+        L("String resultat = chaine1 + chaine2;", "concat"),
         L(`int longueur = resultat.length();   // ${note}`, "length"),
         L("System.out.println(resultat);", "print", "end"),
       ]),
       TypeScript: [
         L(`const chaine1: string = ${q(chaine1)};`, "assign1"),
         L(`const chaine2: string = ${q(chaine2)};`, "assign2"),
-        L("let resultat: string = chaine1;", "init"),
-        L("for (let i: number = 0; i < chaine2.length; i++) {", "loop"),
-        L(`  resultat = resultat + chaine2[i];   // ${copy}`, "copy"),
-        L("}", "loop-end"),
+        L("const resultat: string = chaine1 + chaine2;", "concat"),
         L(`const longueur: number = resultat.length;   // ${note}`, "length"),
         L("console.log(resultat);", "print", "end"),
       ],
       JavaScript: [
         L(`const chaine1 = ${q(chaine1)};`, "assign1"),
         L(`const chaine2 = ${q(chaine2)};`, "assign2"),
-        L("let resultat = chaine1;", "init"),
-        L("for (let i = 0; i < chaine2.length; i++) {", "loop"),
-        L(`  resultat = resultat + chaine2[i];   // ${copy}`, "copy"),
-        L("}", "loop-end"),
+        L("const resultat = chaine1 + chaine2;", "concat"),
         L(`const longueur = resultat.length;   // ${note}`, "length"),
         L("console.log(resultat);", "print", "end"),
       ],
     };
   },
-  counters: ["iterations", "assignments", "reads"],
+  counters: ["assignments", "reads"],
   inputHint: "deux chaînes",
 };

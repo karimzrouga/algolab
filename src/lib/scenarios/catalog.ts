@@ -330,7 +330,7 @@ export const CATALOG: readonly Lesson[] = [
     id: "concatener-deux-chaines",
     title: "Concaténer deux chaînes",
     category: "chaines",
-    objective: "La concaténation réunit deux chaînes pour en former une nouvelle : on recopie les caractères de la première chaîne, puis on ajoute un à un ceux de la seconde. La longueur du résultat est la somme des deux longueurs.",
+    objective: "La concaténation réunit deux chaînes pour en former une seule : la seconde est ajoutée à la fin de la première en une seule opération, sans boucle. La longueur du résultat est la somme des deux longueurs.",
   },
   {
     lesson: 47,
